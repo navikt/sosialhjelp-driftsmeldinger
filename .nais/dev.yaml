@@ -33,7 +33,7 @@ spec:
       autoLogin: true
   gcp:
     sqlInstances:
-      - type: POSTGRES_14
+      - type: POSTGRES_15
         databases:
-          - name: driftsmeldinger
-            envVarPrefix: DATABASE
+          - name: meldinger
+            envVarPrefix: POSTGRES
