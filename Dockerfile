@@ -31,4 +31,4 @@ COPY --from=dependencies /app/node_modules/ node_modules/
 COPY package.json .
 COPY . .
 
-CMD ["npm", "startProd"]
+CMD ["npm", "run", "startProd"]
