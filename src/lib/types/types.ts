@@ -18,15 +18,19 @@
  *         severity:
  *           $ref: '#/components/schemas/Severity'
  *         text:
+ *           description: Teksten som skal vises i driftsmeldingen, i Markdown-format
  *           type: string
  *         createdAt:
  *           type: string
  *           format: date-time
  *         visibleInSoknad:
+ *           description: Driftsmeldingen skal vises i søknad
  *           type: boolean
  *         visibleInInnsyn:
+ *           description: Driftsmeldingen skal vises i innsyn
  *           type: boolean
  *         visibleInModia:
+ *           description: Driftsmeldingen skal vises i modia
  *           type: boolean
  *       example:
  *         id: 1
