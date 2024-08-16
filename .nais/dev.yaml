@@ -1,7 +1,7 @@
 apiVersion: nais.io/v1alpha1
 kind: Application
 metadata:
-  name: sosialhjelp-driftsmeldinger-admin
+  name: sosialhjelp-driftsmeldinger
   namespace: teamdigisos
   labels:
     team: teamdigisos
@@ -35,5 +35,5 @@ spec:
     sqlInstances:
       - type: POSTGRES_14
         databases:
-          - name: sosisalhjelp-driftsmeldinger-db
+          - name: sosialhjelp-driftsmeldinger-db
             envVarPrefix: DATABASE
