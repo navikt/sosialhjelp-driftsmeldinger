@@ -18,7 +18,7 @@ COPY . .
 RUN npm run build
 
 
-FROM node:22-alpine AS release
+FROM node:22-bookworm AS release
 
 ENV PORT=8080
 ENV HOSTNAME=0.0.0.0
