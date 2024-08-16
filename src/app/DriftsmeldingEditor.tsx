@@ -3,7 +3,7 @@ import {Alert, Button, Checkbox, Select} from "@navikt/ds-react";
 import {useState} from "react";
 import MarkdownEditor from "@uiw/react-markdown-editor";
 import cx from "classnames";
-import {Severity} from "@/lib/types";
+import {Severity} from "@/lib/types/types";
 import MarkdownPreview from "@uiw/react-markdown-preview";
 
 import {Subheading} from "@/app/Subheading";
@@ -19,9 +19,9 @@ const SeverityBackground = {
 export const DriftsmeldingEditor = () => {
     const [text, setText] = useState<string>("");
     const [severity, setSeverity] = useState<Severity>("warning");
-    const [visible_in_soknad, setVisible_in_soknad] = useState<boolean>(false);
-    const [visible_in_innsyn, setVisible_in_innsyn] = useState<boolean>(false);
-    const [visible_in_modia, setVisible_in_modia] = useState<boolean>(false);
+    const [visibleInSoknad, setVisibleInSoknad] = useState<boolean>(false);
+    const [visibleInInnsyn, setVisibleInInnsyn] = useState<boolean>(false);
+    const [visibleInModia, setVisibleInModia] = useState<boolean>(false);
     const [error, setError] = useState<string | null>(null);
 
     return (
@@ -46,9 +46,9 @@ export const DriftsmeldingEditor = () => {
                 <MarkdownEditor height={"200px"} value={text} onChange={setText} />
 
                 <div className={"flex gap-4"}>
-                    <Checkbox onChange={({target: {checked}}) => setVisible_in_soknad(checked)}>Vis i søknad</Checkbox>
-                    <Checkbox onChange={({target: {checked}}) => setVisible_in_innsyn(checked)}>Vis i innsyn</Checkbox>
-                    <Checkbox onChange={({target: {checked}}) => setVisible_in_modia(checked)}>Vis i modia</Checkbox>
+                    <Checkbox onChange={({target: {checked}}) => setVisibleInSoknad(checked)}>Vis i søknad</Checkbox>
+                    <Checkbox onChange={({target: {checked}}) => setVisibleInInnsyn(checked)}>Vis i innsyn</Checkbox>
+                    <Checkbox onChange={({target: {checked}}) => setVisibleInModia(checked)}>Vis i modia</Checkbox>
                 </div>
                 <div>
                     <h3>Forhåndsvisning</h3>
@@ -58,19 +58,16 @@ export const DriftsmeldingEditor = () => {
                 </div>
                 <div>
                     <Button
-                        onClick={async () => {
-                            try {
-                                await createDriftsmelding({
-                                    severity,
-                                    text,
-                                    visible_in_soknad,
-                                    visible_in_innsyn,
-                                    visible_in_modia,
-                                });
-                                location.reload();
-                            } catch (e: any) {
-                                setError(e.message);
-                            }
+                        onClick={() => {
+                            createDriftsmelding({
+                                severity,
+                                text,
+                                visibleInSoknad,
+                                visibleInInnsyn,
+                                visibleInModia,
+                            })
+                                .then(() => location.reload())
+                                .catch((e) => setError(e.message));
                         }}
                     >
                         Del
