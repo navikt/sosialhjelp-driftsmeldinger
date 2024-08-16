@@ -6,7 +6,7 @@ import cx from "classnames";
 import {Severity} from "@/lib/types/types";
 import MarkdownPreview from "@uiw/react-markdown-preview";
 
-import {Subheading} from "@/app/Subheading";
+import {Subheading} from "@/lib/components/Subheading";
 import {createDriftsmelding} from "@/lib/db/repos/messages/createDriftsmelding";
 
 const SeverityBackground = {

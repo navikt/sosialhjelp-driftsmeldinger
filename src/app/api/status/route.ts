@@ -1,6 +1,8 @@
 import {NextResponse} from "next/server";
 import {fetchDriftsmeldinger} from "@/lib/db/repos/messages/fetchDriftsmeldinger";
 
+export const dynamic = "force-dynamic";
+
 /**
  * @swagger
  * /api/status:

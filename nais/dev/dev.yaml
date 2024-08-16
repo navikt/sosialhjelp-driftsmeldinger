@@ -1,0 +1,39 @@
+apiVersion: nais.io/v1alpha1
+kind: Application
+metadata:
+  name: sosialhjelp-driftsmeldinger-admin
+  namespace: teamdigisos
+  labels:
+    team: teamdigisos
+spec:
+  image: {{ image }}
+  port: 8080
+  ingresses:
+    - "https://digisos.ansatt.dev.nav.no/sosialhjelp/driftsmeldinger"
+  liveness:
+    path: /sosialhjelp/driftsmeldinger/api/internal/isAlive
+  readiness:
+    path: /sosialhjelp/driftsmeldinger/api/internal/isReady
+  replicas:
+    min: 1
+    max: 1
+  resources:
+    limits:
+      memory: 256Mi
+    requests:
+      cpu: 10m
+      memory: 32Mi
+  azure:
+    application:
+      enabled: true
+      allowAllUsers: true
+      tenant: nav.no
+    sidecar:
+      enabled: true
+      autoLogin: true
+  gcp:
+    sqlInstances:
+      - type: POSTGRES_14
+        databases:
+          - name: sosisalhjelp-driftsmeldinger-db
+            envVarPrefix: DATABASE

@@ -6,7 +6,7 @@ import MarkdownPreview from "@uiw/react-markdown-preview";
 import {Driftsmelding} from "@/lib/types/types";
 import {Alert} from "@navikt/ds-react";
 import cx from "classnames";
-import {SletteKnapp} from "@/app/SletteKnapp";
+import {SletteKnapp} from "@/lib/components/SletteKnapp";
 
 export const DriftsmeldingView = ({melding, className}: {melding: Driftsmelding; className?: string}) => {
     return (
