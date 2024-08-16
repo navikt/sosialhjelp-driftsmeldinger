@@ -30,7 +30,7 @@ jobs:
       - name: 'Tag with prefix'
         id: final-tag
         run: |
-          echo "tag=devπ-${{ steps.artifact-version.outputs.version }}" >> $GITHUB_OUTPUT
+          echo "tag=dev-${{ steps.artifact-version.outputs.version }}" >> $GITHUB_OUTPUT
         shell: bash
 
       - name: "Release Tag"
