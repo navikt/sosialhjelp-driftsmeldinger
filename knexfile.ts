@@ -2,6 +2,12 @@ import type {Knex} from "knex";
 
 // Update with your config settings.
 
+console.log("Database config:");
+console.log("POSTGRES_HOST: " + process.env.POSTGRES_HOST);
+console.log("POSTGRES_PORT: " + process.env.POSTGRES_PORT);
+console.log("POSTGRES_DATABASE: " + process.env.POSTGRES_DATABASE);
+console.log("POSTGRES_USERNAME: " + process.env.POSTGRES_USERNAME);
+
 const config: {[key: string]: Knex.Config} = {
     development: {
         client: "postgresql",
