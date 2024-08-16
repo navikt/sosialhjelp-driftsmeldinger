@@ -28,6 +28,7 @@ const config: {[key: string]: Knex.Config} = {
             database: process.env.DATABASE_DATABASE,
             user: process.env.DATABASE_USERNAME,
             password: process.env.DATABASE_PASSWORD,
+            ssl: true,
         },
         pool: {
             min: 2,
