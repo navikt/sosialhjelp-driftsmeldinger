@@ -18,7 +18,8 @@ jobs:
       contents: write
       id-token: write
     outputs:
-      image-tag: ${{ steps.artifact-version.outputs.version }}
+      docker-tag: ${{ steps.docker-image.outputs.full-tag }}
+      artifact-version: ${{ steps.docker-image.outputs.artifact-version }}
     steps:
       - uses: actions/checkout@v4
 
@@ -39,7 +40,8 @@ jobs:
         uses: docker/build-push-action@v6
         with:
           push: true
-          secrets: "NODE_AUTH_TOKEN=${{ secrets.READER_TOKEN }}"
+          tags: "${{ env.DOCKER_IMAGE }}:latest,${{ env.DOCKER_IMAGE }}:${{ steps.final-tag.outputs.tag }}"
+          secrets: "NODE_AUTH_TOKEN=${{ env.READER_TOKEN }}"
           build-args: "DIGISOS_ENV=${{ inputs.prefix }}"
 
   deploy-gcp:
@@ -56,4 +58,4 @@ jobs:
           CLUSTER: dev-gcp
           REF: ${{ github.sha }}
           PRINT_PAYLOAD: true
-          IMAGE: ${{ env.DOCKER_IMAGE_POSTFIX }}:${{ needs.build-image.outputs.image-tag }}
+          IMAGE: "${{ env.DOCKER_IMAGE }}:${{ needs.build-image.outputs.docker-tag }}"
