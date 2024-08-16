@@ -1,12 +1,22 @@
-import { NextResponse } from "next/server";
-import { fetchDriftsmeldinger } from "@/lib/db/repos/messages/fetchDriftsmeldinger";
-import { createDriftsmelding } from "@/lib/db/repos/messages/createDriftsmelding";
+import {NextResponse} from "next/server";
+import {fetchDriftsmeldinger} from "@/lib/db/repos/messages/fetchDriftsmeldinger";
 
-export async function GET(request: Request) {
-  return NextResponse.json(await fetchDriftsmeldinger());
-}
-
-export async function POST(request: Request) {
-  const driftsmelding = await request.json();
-  return NextResponse.json(await createDriftsmelding(driftsmelding));
+/**
+ * @swagger
+ * /api/status:
+ *    get:
+ *      description: Hent liste med aktive driftsmeldinger
+ *      responses:
+ *        200:
+ *          description: En liste av aktive driftsmeldinger
+ *          content:
+ *            application/json:
+ *              schema:
+ *                type: array
+ *                items:
+ *                  $ref: '#/components/schemas/Driftsmelding'
+ *
+ */
+export async function GET(_request: Request) {
+    return NextResponse.json(await fetchDriftsmeldinger());
 }
