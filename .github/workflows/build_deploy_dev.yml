@@ -76,4 +76,4 @@ jobs:
           CLUSTER: dev-gcp
           REF: ${{ github.sha }}
           PRINT_PAYLOAD: true
-          IMAGE: "${{ env.DOCKER_IMAGE }}:${{ needs.build-image.outputs.docker-tag }}"
+          IMAGE: ${{ env.IMAGE_TAG }}
