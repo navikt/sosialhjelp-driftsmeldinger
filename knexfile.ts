@@ -23,7 +23,11 @@ const config: {[key: string]: Knex.Config} = {
     production: {
         client: "postgresql",
         connection: {
-            connectionString: process.env.DATABASE_URL,
+            host: process.env.DATABASE_HOST,
+            port: parseInt(process.env.DATABASE_PORT!),
+            database: process.env.DATABASE_DATABASE,
+            user: process.env.DATABASE_USERNAME,
+            password: process.env.DATABASE_PASSWORD,
         },
         pool: {
             min: 2,
