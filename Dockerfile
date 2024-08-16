@@ -20,8 +20,6 @@ RUN npm run build
 
 FROM node:22-alpine AS release
 
-ARG DIGISOS_ENV
-
 ENV PORT=8080
 ENV HOSTNAME=0.0.0.0
 ENV NODE_ENV=production
