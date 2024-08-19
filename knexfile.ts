@@ -23,7 +23,7 @@ const config = {
 
     production: {
         client: "pg",
-        connection: {connectionString},
+        connection: {connectionString, host: process.env.POSTGRES_HOST},
         pool: {
             min: 2,
             max: 10,
