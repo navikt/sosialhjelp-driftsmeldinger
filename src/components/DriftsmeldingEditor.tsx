@@ -58,16 +58,19 @@ export const DriftsmeldingEditor = () => {
                     </Alert>
                 </div>
                 <Button
-                    onClick={() => {
-                        createDriftsmelding({
-                            severity,
-                            text,
-                            visibleInSoknad,
-                            visibleInInnsyn,
-                            visibleInModia,
-                        })
-                            .then(() => location.reload())
-                            .catch((e) => setError(e.message));
+                    onClick={async () => {
+                        try {
+                            await createDriftsmelding({
+                                severity,
+                                text,
+                                visibleInSoknad,
+                                visibleInInnsyn,
+                                visibleInModia,
+                            });
+                            location.reload();
+                        } catch (e: any) {
+                            setError(e.message);
+                        }
                     }}
                 >
                     Del

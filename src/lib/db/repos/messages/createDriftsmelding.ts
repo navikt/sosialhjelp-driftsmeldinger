@@ -11,11 +11,16 @@ export const createDriftsmelding = async ({
     visibleInInnsyn,
     visibleInModia,
     visibleInSoknad,
-}: NyDriftsmelding) =>
-    database("driftsmelding").insert({
-        text,
-        severity,
-        visible_in_soknad: visibleInSoknad,
-        visible_in_innsyn: visibleInInnsyn,
-        visible_in_modia: visibleInModia,
-    });
+}: NyDriftsmelding) => {
+    const [{id}] = await database("driftsmelding")
+        .insert({
+            text,
+            severity,
+            visible_in_soknad: visibleInSoknad,
+            visible_in_innsyn: visibleInInnsyn,
+            visible_in_modia: visibleInModia,
+        })
+        .returning("id");
+
+    return id;
+};
