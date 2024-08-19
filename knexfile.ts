@@ -8,7 +8,8 @@ const connection: Knex.PgConnectionConfig = {
     connectionString,
     ssl: {
         checkServerIdentity: (_, __) => undefined,
-        servername: "teamdigisos-dev-46f0:europe-north1:sosialhjelp-driftsmeldinger",
+        rejectUnauthorized: false,
+        servername: "teamdigisos-dev-46f0:sosialhjelp-driftsmeldinger",
     },
 };
 
