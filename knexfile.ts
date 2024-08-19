@@ -4,7 +4,13 @@ const connectionString = process.env.POSTGRES_URL;
 
 type env = "production";
 
-const connection: Knex.PgConnectionConfig = {connectionString, ssl: {checkServerIdentity: (_, __) => undefined}};
+const connection: Knex.PgConnectionConfig = {
+    connectionString,
+    ssl: {
+        checkServerIdentity: (_, __) => undefined,
+        host: "teamdigisos-dev-46f0:europe-north1:sosialhjelp-driftsmeldinger",
+    },
+};
 
 const config: Record<env, Knex.Config> = {
     // development: {
