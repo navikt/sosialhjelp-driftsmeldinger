@@ -11,6 +11,7 @@ if (process.env.POSTGRES_URL) {
         port: parseInt(process.env.POSTGRES_PORT!),
         user: process.env.POSTGRES_USERNAME,
         password: process.env.POSTGRES_PASSWORD,
+        database: process.env.POSTGRES_DATABASE,
         ssl: {
             checkServerIdentity: (_, __) => undefined,
             rejectUnauthorized: false,
