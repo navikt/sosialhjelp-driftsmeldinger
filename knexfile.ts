@@ -1,6 +1,6 @@
 import type {Knex} from "knex";
 
-const connectionString = process.env.POSTGRES_URL!.replace("sslmode=verify-ca", "sslmode=require");
+const connectionString = process.env.POSTGRES_URL;
 
 type env = "production";
 
