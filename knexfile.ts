@@ -1,15 +1,20 @@
 import type {Knex} from "knex";
-
-const connectionString = process.env.POSTGRES_URL;
+import * as fs from "node:fs";
 
 type env = "production";
 
 const connection: Knex.PgConnectionConfig = {
-    connectionString,
+    host: process.env.POSTGRES_HOST,
+    port: parseInt(process.env.POSTGRES_PORT!),
+    user: process.env.POSTGRES_USERNAME,
+    password: process.env.POSTGRES_PASSWORD,
     ssl: {
         checkServerIdentity: (_, __) => undefined,
         rejectUnauthorized: false,
-        servername: "teamdigisos-dev-46f0:sosialhjelp-driftsmeldinger",
+        cert: fs.readFileSync(process.env.POSTGRES_SSLCERT!).toString(),
+        key: fs.readFileSync(process.env.POSTGRES_SSLKEY!).toString(),
+        ca: fs.readFileSync(process.env.POSTGRES_SSLROOTCERT!).toString(),
+        host: "teamdigisos-dev-46f0:sosialhjelp-driftsmeldinger",
     },
 };
 
