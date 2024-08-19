@@ -7,14 +7,13 @@ console.log("POSTGRES_HOST: " + process.env.POSTGRES_HOST);
 console.log("POSTGRES_PORT: " + process.env.POSTGRES_PORT);
 console.log("POSTGRES_DATABASE: " + process.env.POSTGRES_DATABASE);
 console.log("POSTGRES_USERNAME: " + process.env.POSTGRES_USERNAME);
+console.log("POSTGRES_URL: " + process.env.POSTGRES_URL!.replace(process.env.POSTGRES_URL!, "PASSWORD_REDACTED"));
 
-Object.keys(process.env).forEach((key) => {
-    console.log(key + ": redacted");
-    // Dump if the key contains _DATABASE
-    if (key.includes("_DATABASE")) {
-        console.log(key + ": " + process.env[key]);
-    }
-});
+const connectionString = process.env
+    .POSTGRES_URL!.replace("sslmode=verify-full", "sslmode=verify-ca")
+    .replace(process.env.POSTGRES_URL!, "PASSWORD_REDACTED");
+
+console.log("connectionString: " + connectionString);
 
 const config: {[key: string]: Knex.Config} = {
     development: {
