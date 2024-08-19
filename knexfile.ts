@@ -12,13 +12,14 @@ if (process.env.POSTGRES_URL) {
         user: process.env.POSTGRES_USERNAME,
         password: process.env.POSTGRES_PASSWORD,
         database: process.env.POSTGRES_DATABASE,
+
         ssl: {
             checkServerIdentity: (_, __) => undefined,
             rejectUnauthorized: false,
             cert: fs.readFileSync(process.env.POSTGRES_SSLCERT!).toString(),
             key: fs.readFileSync(process.env.POSTGRES_SSLKEY!).toString(),
             ca: fs.readFileSync(process.env.POSTGRES_SSLROOTCERT!).toString(),
-            host: "teamdigisos-dev-46f0:sosialhjelp-driftsmeldinger",
+            host: `${process.env.GCP_TEAM_PROJECT_ID}:${process.env.NAIS_APP_NAME}`,
         },
     };
 }
