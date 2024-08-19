@@ -1,18 +1,8 @@
 import type {Knex} from "knex";
 
-// Update with your config settings.
+const connectionString = process.env.POSTGRES_URL;
 
-console.log("Database config:");
-console.log("POSTGRES_HOST: " + process.env.POSTGRES_HOST);
-console.log("POSTGRES_PORT: " + process.env.POSTGRES_PORT);
-console.log("POSTGRES_DATABASE: " + process.env.POSTGRES_DATABASE);
-console.log("POSTGRES_USERNAME: " + process.env.POSTGRES_USERNAME);
-
-const connectionString =
-    process.env.POSTGRES_URL!.replace(process.env.POSTGRES_PASSWORD!, "PASSWORD_REDACTED") + "&sslmode=verify-ca";
-console.log("connectionString: " + connectionString);
-
-const config: {[key: string]: Knex.Config} = {
+const config = {
     development: {
         client: "postgresql",
         connection: {
@@ -28,7 +18,7 @@ const config: {[key: string]: Knex.Config} = {
         migrations: {
             tableName: "knex_migrations",
         },
-    },
+    } as Knex.Config,
 
     production: {
         client: "postgresql",
@@ -40,7 +30,7 @@ const config: {[key: string]: Knex.Config} = {
         migrations: {
             tableName: "knex_migrations",
         },
-    },
-};
+    } as Knex.Config,
+} as const;
 
 module.exports = config;
