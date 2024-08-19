@@ -3,20 +3,24 @@ import * as fs from "node:fs";
 
 type env = "production";
 
-const connection: Knex.PgConnectionConfig = {
-    host: process.env.POSTGRES_HOST,
-    port: parseInt(process.env.POSTGRES_PORT!),
-    user: process.env.POSTGRES_USERNAME,
-    password: process.env.POSTGRES_PASSWORD,
-    ssl: {
-        checkServerIdentity: (_, __) => undefined,
-        rejectUnauthorized: false,
-        cert: fs.readFileSync(process.env.POSTGRES_SSLCERT!).toString(),
-        key: fs.readFileSync(process.env.POSTGRES_SSLKEY!).toString(),
-        ca: fs.readFileSync(process.env.POSTGRES_SSLROOTCERT!).toString(),
-        host: "teamdigisos-dev-46f0:sosialhjelp-driftsmeldinger",
-    },
-};
+let connection: Knex.PgConnectionConfig = {};
+
+if (process.env.POSTGRES_URL) {
+    connection = {
+        host: process.env.POSTGRES_HOST,
+        port: parseInt(process.env.POSTGRES_PORT!),
+        user: process.env.POSTGRES_USERNAME,
+        password: process.env.POSTGRES_PASSWORD,
+        ssl: {
+            checkServerIdentity: (_, __) => undefined,
+            rejectUnauthorized: false,
+            cert: fs.readFileSync(process.env.POSTGRES_SSLCERT!).toString(),
+            key: fs.readFileSync(process.env.POSTGRES_SSLKEY!).toString(),
+            ca: fs.readFileSync(process.env.POSTGRES_SSLROOTCERT!).toString(),
+            host: "teamdigisos-dev-46f0:sosialhjelp-driftsmeldinger",
+        },
+    };
+}
 
 const config: Record<env, Knex.Config> = {
     // development: {
