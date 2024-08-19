@@ -3,8 +3,9 @@ import type {Knex} from "knex";
 const connectionString = process.env.POSTGRES_URL!.replace("sslmode=verify-ca", "sslmode=require");
 
 type env = "production";
-// @ts-ignore
-// @ts-ignore
+
+const connection: Knex.PgConnectionConfig = {connectionString, ssl: {checkServerIdentity: (_, __) => undefined}};
+
 const config: Record<env, Knex.Config> = {
     // development: {
     //     client: "postgresql",
@@ -26,7 +27,7 @@ const config: Record<env, Knex.Config> = {
 
     production: {
         client: "pg",
-        connection: {connectionString},
+        connection,
         pool: {
             min: 2,
             max: 10,
