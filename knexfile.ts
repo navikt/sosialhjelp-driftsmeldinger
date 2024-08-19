@@ -14,8 +14,6 @@ if (process.env.POSTGRES_USERNAME) {
         database: process.env.POSTGRES_DATABASE,
 
         ssl: {
-            checkServerIdentity: (_, __) => undefined,
-            rejectUnauthorized: false,
             cert: fs.readFileSync(process.env.POSTGRES_SSLCERT!).toString(),
             key: fs.readFileSync(process.env.POSTGRES_SSLKEY!).toString(),
             ca: fs.readFileSync(process.env.POSTGRES_SSLROOTCERT!).toString(),
