@@ -1,6 +1,6 @@
 import type {Knex} from "knex";
 
-const connectionString = process.env.POSTGRES_URL;
+const connectionString = process.env.POSTGRES_URL!.replace("sslmode=verify-ca", "sslmode=require");
 
 type env = "production";
 // @ts-ignore
@@ -26,22 +26,7 @@ const config: Record<env, Knex.Config> = {
 
     production: {
         client: "pg",
-        connection: {
-            connectionString,
-            host: process.env.POSTGRES_HOST,
-            port: parseInt(process.env.POSTGRES_PORT!),
-            user: process.env.POSTGRES_USERNAME,
-            password: process.env.POSTGRES_PASSWORD,
-            database: process.env.POSTGRES_DATABASE,
-
-            ssl: {
-                /* @ts-expect-error */
-                sslmode: process.env.POSTGRES_SSLMODE,
-                sslkey: process.env.POSTGRES_SSLKEY,
-                sslcert: process.env.POSTGRES_SSLCERT,
-                sslrootcert: process.env.POSTGRES_SSLROOTCERT,
-            },
-        },
+        connection: {connectionString},
         pool: {
             min: 2,
             max: 10,
