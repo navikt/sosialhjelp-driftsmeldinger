@@ -35,9 +35,7 @@ const config: {[key: string]: Knex.Config} = {
 
     production: {
         client: "postgresql",
-        connection: {
-            connectionString: process.env.POSTGRES_URL + "&sslmode=verify-ca",
-        },
+        connection: {connectionString},
         pool: {
             min: 2,
             max: 10,
