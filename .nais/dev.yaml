@@ -35,5 +35,5 @@ spec:
     sqlInstances:
       - type: POSTGRES_15
         databases:
-          - name: meldinger
+          - name: driftsmeldinger
             envVarPrefix: POSTGRES
