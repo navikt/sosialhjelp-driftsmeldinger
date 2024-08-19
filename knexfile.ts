@@ -1,11 +1,11 @@
 import type {Knex} from "knex";
 import * as fs from "node:fs";
 
-type env = "production";
+type env = "production" | "development";
 
 let connection: Knex.PgConnectionConfig = {};
 
-if (process.env.POSTGRES_URL) {
+if (process.env.POSTGRES_USERNAME) {
     connection = {
         host: process.env.POSTGRES_HOST,
         port: parseInt(process.env.POSTGRES_PORT!),
@@ -25,23 +25,23 @@ if (process.env.POSTGRES_URL) {
 }
 
 const config: Record<env, Knex.Config> = {
-    // development: {
-    //     client: "postgresql",
-    //     connection: {
-    //         database: "digisos-driftsmeldinger",
-    //         user: "postgres",
-    //         password: "password",
-    //         host: "localhost",
-    //         port: 54320,
-    //     },
-    //     pool: {
-    //         min: 2,
-    //         max: 10,
-    //     },
-    //     migrations: {
-    //         tableName: "knex_migrations",
-    //     },
-    // } as Knex.Config,
+    development: {
+        client: "postgresql",
+        connection: {
+            database: "digisos-driftsmeldinger",
+            user: "postgres",
+            password: "password",
+            host: "localhost",
+            port: 54320,
+        },
+        pool: {
+            min: 2,
+            max: 10,
+        },
+        migrations: {
+            tableName: "knex_migrations",
+        },
+    } as Knex.Config,
 
     production: {
         client: "pg",

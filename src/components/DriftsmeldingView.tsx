@@ -6,11 +6,11 @@ import MarkdownPreview from "@uiw/react-markdown-preview";
 import {Driftsmelding} from "@/lib/types/types";
 import {Alert} from "@navikt/ds-react";
 import cx from "classnames";
-import {SletteKnapp} from "@/lib/components/SletteKnapp";
+import {SletteKnapp} from "@/components/SletteKnapp";
 
 export const DriftsmeldingView = ({melding, className}: {melding: Driftsmelding; className?: string}) => {
     return (
-        <div className={cx(className, "p-4 bg-[--a-surface-subtle] space-y-2")}>
+        <div className={cx(className, "p-4 bg-[--a-surface-subtle] space-y-2 border-2 border-gray-300 rounded-md")}>
             <p>Opprettet: {format(melding.createdAt, "dd. MMMM yyyy", {locale: nb})}</p>
             <p>{melding.visibleInSoknad && "Meldingen vises i søknad"}</p>
             <p>{melding.visibleInInnsyn && "Meldingen vises i innsyn"}</p>

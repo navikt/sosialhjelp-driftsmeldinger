@@ -1,13 +1,15 @@
 "use client";
 import {Alert, Button, Checkbox, Select} from "@navikt/ds-react";
 import {useState} from "react";
-import MarkdownEditor from "@uiw/react-markdown-editor";
 import cx from "classnames";
 import {Severity} from "@/lib/types/types";
 import MarkdownPreview from "@uiw/react-markdown-preview";
 
-import {Subheading} from "@/lib/components/Subheading";
+import {Subheading} from "@/components/Subheading";
 import {createDriftsmelding} from "@/lib/db/repos/messages/createDriftsmelding";
+import dynamic from "next/dynamic";
+
+const MarkdownEditor = dynamic(() => import("@uiw/react-markdown-editor").then((mod) => mod.default), {ssr: false});
 
 const SeverityBackground = {
     info: "bg-[--a-surface-info-subtle] border-[--a-border-info]",
@@ -25,9 +27,9 @@ export const DriftsmeldingEditor = () => {
     const [error, setError] = useState<string | null>(null);
 
     return (
-        <div className={"flex-col flex grow"}>
+        <div className={"flex-col w-full "}>
             <Subheading>Opprett driftsmelding</Subheading>
-            <div className={cx("p-4 flex gap-4 flex-col", SeverityBackground[severity])}>
+            <div className={cx("p-4 space-y-2", SeverityBackground[severity])}>
                 {error && (
                     <Alert variant="error" title="Feil">
                         <code>{error}</code>
@@ -44,35 +46,32 @@ export const DriftsmeldingEditor = () => {
                     <option value={"warning"}>Warning</option>
                 </Select>
                 <MarkdownEditor height={"200px"} value={text} onChange={setText} />
-
                 <div className={"flex gap-4"}>
                     <Checkbox onChange={({target: {checked}}) => setVisibleInSoknad(checked)}>Vis i søknad</Checkbox>
                     <Checkbox onChange={({target: {checked}}) => setVisibleInInnsyn(checked)}>Vis i innsyn</Checkbox>
                     <Checkbox onChange={({target: {checked}}) => setVisibleInModia(checked)}>Vis i modia</Checkbox>
                 </div>
-                <div>
-                    <h3>Forhåndsvisning</h3>
+                <div className={"pb-4"}>
+                    <h3 className={"pb-2"}>Forhåndsvisning</h3>
                     <Alert variant={severity}>
                         <MarkdownPreview className={"!bg-transparent"} source={text} />
                     </Alert>
                 </div>
-                <div>
-                    <Button
-                        onClick={() => {
-                            createDriftsmelding({
-                                severity,
-                                text,
-                                visibleInSoknad,
-                                visibleInInnsyn,
-                                visibleInModia,
-                            })
-                                .then(() => location.reload())
-                                .catch((e) => setError(e.message));
-                        }}
-                    >
-                        Del
-                    </Button>
-                </div>
+                <Button
+                    onClick={() => {
+                        createDriftsmelding({
+                            severity,
+                            text,
+                            visibleInSoknad,
+                            visibleInInnsyn,
+                            visibleInModia,
+                        })
+                            .then(() => location.reload())
+                            .catch((e) => setError(e.message));
+                    }}
+                >
+                    Del
+                </Button>
             </div>
         </div>
     );

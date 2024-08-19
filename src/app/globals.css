@@ -7,3 +7,7 @@
     text-wrap: balance;
   }
 }
+
+.wmde-markdown {
+  --color-canvas-default: transparent !important;
+}
