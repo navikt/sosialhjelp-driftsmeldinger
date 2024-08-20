@@ -1,6 +1,6 @@
-import {fetchDriftsmeldinger} from "@/lib/db/repos/messages/fetchDriftsmeldinger";
 import {Subheading} from "@/components/Subheading";
 import {DriftsmeldingView} from "@/components/DriftsmeldingView";
+import {fetchDriftsmeldinger} from "@/lib/db/repos/messages/fetchDriftsmeldinger";
 
 export const DriftsmeldingListe = async () => {
     const meldinger = await fetchDriftsmeldinger();

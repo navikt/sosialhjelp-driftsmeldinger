@@ -1,18 +1,10 @@
 "use client";
 
 import {Button} from "@navikt/ds-react";
-import {deleteDriftsmeldingById} from "@/lib/db/repos/messages/deleteDriftsmeldingById";
-import {Driftsmelding} from "@/lib/types/types";
 
-export const SletteKnapp = ({meldingId}: {meldingId: Driftsmelding["id"]}) => {
+export const SletteKnapp = ({onClick}: {onClick: () => Promise<void>}) => {
     return (
-        <Button
-            variant={"danger"}
-            onClick={async () => {
-                await deleteDriftsmeldingById(meldingId);
-                await location.reload();
-            }}
-        >
+        <Button variant={"danger"} onClick={onClick}>
             Slett
         </Button>
     );

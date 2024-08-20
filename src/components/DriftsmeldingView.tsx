@@ -7,6 +7,7 @@ import {Driftsmelding} from "@/lib/types/types";
 import {Alert} from "@navikt/ds-react";
 import cx from "classnames";
 import {SletteKnapp} from "@/components/SletteKnapp";
+import {deleteDriftsmeldingById} from "@/lib/db/repos/messages/deleteDriftsmeldingById";
 
 export const DriftsmeldingView = ({melding, className}: {melding: Driftsmelding; className?: string}) => {
     return (
@@ -22,7 +23,12 @@ export const DriftsmeldingView = ({melding, className}: {melding: Driftsmelding;
                 </Alert>
             </div>
             <div className={"space-y-2 flex items-center gap-4"}>
-                <SletteKnapp meldingId={melding.id} />
+                <SletteKnapp
+                    onClick={async () => {
+                        await deleteDriftsmeldingById(melding.id);
+                        location.reload();
+                    }}
+                />
             </div>
         </div>
     );

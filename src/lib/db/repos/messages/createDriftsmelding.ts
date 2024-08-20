@@ -3,7 +3,7 @@
 import {database} from "@/lib/db/database";
 import {Driftsmelding} from "@/lib/types/types";
 
-type NyDriftsmelding = Omit<Driftsmelding, "id" | "createdAt">;
+export type NyDriftsmelding = Omit<Driftsmelding, "id" | "createdAt">;
 
 export const createDriftsmelding = async ({
     severity,
