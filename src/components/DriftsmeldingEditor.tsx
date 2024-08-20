@@ -1,5 +1,5 @@
 "use client";
-import {Alert, Button, Checkbox, Select} from "@navikt/ds-react";
+import {Alert, Button, Checkbox} from "@navikt/ds-react";
 import {useState} from "react";
 import cx from "classnames";
 import {Severity} from "@/lib/types/types";
@@ -10,13 +10,6 @@ import {createDriftsmelding} from "@/lib/db/repos/messages/createDriftsmelding";
 import dynamic from "next/dynamic";
 
 const MarkdownEditor = dynamic(() => import("@uiw/react-markdown-editor").then((mod) => mod.default), {ssr: false});
-
-const SeverityBackground = {
-    info: "bg-[--a-surface-info-subtle] border-[--a-border-info]",
-    success: "bg-[--a-surface-success-subtle] border-[--a-border-success]",
-    error: "bg-[--a-surface-danger-subtle] border-[--a-border-danger]",
-    warning: "bg-[--a-surface-warning-subtle] border-[--a-border-warning]",
-};
 
 export const DriftsmeldingEditor = () => {
     const [text, setText] = useState<string>("");
@@ -29,34 +22,41 @@ export const DriftsmeldingEditor = () => {
     return (
         <div className={"flex-col w-full "}>
             <Subheading>Opprett driftsmelding</Subheading>
-            <div className={cx("p-4 space-y-2", SeverityBackground[severity])}>
+            <div className={cx("p-4 space-y-2 bg-[--a-surface-subtle] rounded-md border-gray-500 border-2")}>
                 {error && (
                     <Alert variant="error" title="Feil">
                         <code>{error}</code>
                     </Alert>
                 )}
-                <Select
-                    label={"Kategori"}
-                    defaultValue={severity}
-                    onChange={({target}) => setSeverity(target.value as Severity)}
-                >
-                    <option value={"info"}>Info</option>
-                    <option value={"success"}>Success</option>
-                    <option value={"error"}>Error</option>
-                    <option value={"warning"}>Warning</option>
-                </Select>
-                <MarkdownEditor height={"200px"} value={text} onChange={setText} />
-                <div className={"flex gap-4"}>
-                    <Checkbox onChange={({target: {checked}}) => setVisibleInSoknad(checked)}>Vis i søknad</Checkbox>
-                    <Checkbox onChange={({target: {checked}}) => setVisibleInInnsyn(checked)}>Vis i innsyn</Checkbox>
-                    <Checkbox onChange={({target: {checked}}) => setVisibleInModia(checked)}>Vis i modia</Checkbox>
+                <div className={"flex w-full gap-2 items-center justify-between"}>
+                    <div className={"basis-1/6 grow-0"}>Kategori:</div>
+                    {["info", "success", "error", "warning"].map((sev) => (
+                        <div
+                            key={sev}
+                            onClick={() => setSeverity(sev as Severity)}
+                            className={cx("border-2 cursor-pointer rounded-md", {"border-black": sev == severity})}
+                        >
+                            <Alert size="small" variant={sev as Severity}>
+                                {sev}
+                            </Alert>
+                        </div>
+                    ))}
                 </div>
+                <div className={"flex gap-4 items-center"}>
+                    <div className={"basis-1/6 grow-0"}>Vis i:</div>
+                    <Checkbox onChange={({target: {checked}}) => setVisibleInSoknad(checked)}>Søknad</Checkbox>
+                    <Checkbox onChange={({target: {checked}}) => setVisibleInInnsyn(checked)}>Innsyn</Checkbox>
+                    <Checkbox onChange={({target: {checked}}) => setVisibleInModia(checked)}>Modia</Checkbox>
+                </div>
+                <MarkdownEditor height={"200px"} value={text} onChange={setText} />
+
                 <div className={"pb-4"}>
                     <h3 className={"pb-2"}>Forhåndsvisning</h3>
                     <Alert variant={severity}>
                         <MarkdownPreview className={"!bg-transparent"} source={text} />
                     </Alert>
                 </div>
+
                 <Button
                     onClick={async () => {
                         try {
