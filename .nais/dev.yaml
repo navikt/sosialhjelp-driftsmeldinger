@@ -1,4 +1,4 @@
-apiVersion: nais.io/v1alpha1
+apiVersion: πnais.io/v1alpha1
 kind: Application
 metadata:
   name: sosialhjelp-driftsmeldinger
@@ -37,3 +37,4 @@ spec:
         databases:
           - name: driftsmeldinger
             envVarPrefix: POSTGRES
+            tier: db-f1-micro
