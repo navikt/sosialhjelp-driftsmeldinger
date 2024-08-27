@@ -2,17 +2,18 @@ import {database} from "@/lib/db/database";
 import {Driftsmelding} from "@/lib/types/types";
 
 export const fetchDriftsmeldinger = async (): Promise<Driftsmelding[]> => {
-    const rows = await database("driftsmelding");
+    const rows = await database("driftsmelding").whereNull("expires_at").orWhere("expires_at", ">", database.fn.now());
 
     return rows.map(
-        (row: any): Driftsmelding => ({
-            id: row.id,
-            text: row.text,
-            createdAt: row.created_at,
-            severity: row.severity,
-            visibleInInnsyn: row.visible_in_innsyn,
-            visibleInSoknad: row.visible_in_soknad,
-            visibleInModia: row.visible_in_modia,
+        ({created_at, expires_at, id, severity, text, visible_in_innsyn, visible_in_modia, visible_in_soknad}) => ({
+            id,
+            text,
+            severity,
+            expiresAt: expires_at,
+            createdAt: created_at,
+            visibleInInnsyn: visible_in_innsyn,
+            visibleInSoknad: visible_in_soknad,
+            visibleInModia: visible_in_modia,
         })
     );
 };
