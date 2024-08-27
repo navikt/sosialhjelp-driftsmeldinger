@@ -1,5 +1,5 @@
 import ReactSwagger from "./react-swagger";
-import {getApiDocs} from "@/lib/openapi";
+import {getApiDocs} from "@/lib/api/openapi";
 
 export default async function IndexPage() {
     const spec = await getApiDocs();

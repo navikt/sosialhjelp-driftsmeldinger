@@ -23,6 +23,10 @@
  *         createdAt:
  *           type: string
  *           format: date-time
+ *         expiresAt:
+ *           type: string
+ *           format: date-time
+ *           description: Driftsmeldingen utløper (blir usynlig) etter dato
  *         visibleInSoknad:
  *           description: Driftsmeldingen skal vises i søknad
  *           type: boolean
@@ -37,6 +41,7 @@
  *         severity: info
  *         text: "Dette er en driftsmelding"
  *         createdAt: "2021-09-01T12:00:00Z"
+ *         expiresAt: "2022-09-01T12:00:00Z"
  *         visibleInSoknad: true
  *         visibleInInnsyn: true
  *         visibleInModia: true
@@ -49,6 +54,13 @@ export type Driftsmelding = {
     visibleInSoknad: boolean;
     visibleInInnsyn: boolean;
     visibleInModia: boolean;
+    expiresAt: Date | null;
+};
+
+export type Mal = {
+    id: number;
+    title: string;
+    text: string;
 };
 
 /**

@@ -1,7 +1,7 @@
 "use server";
 
 import {database} from "@/lib/db/database";
-import {Driftsmelding} from "@/lib/types/types";
+import {Driftsmelding} from "@/lib/api/types";
 
 export type NyDriftsmelding = Omit<Driftsmelding, "id" | "createdAt">;
 
