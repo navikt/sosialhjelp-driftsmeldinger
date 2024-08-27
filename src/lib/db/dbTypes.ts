@@ -1,8 +1,9 @@
 import {Knex} from "knex";
 import {Severity} from "@/lib/api/types";
+import {TemplateUpdate} from "knex/types/tables.js";
 
 declare module "knex/types/tables.js" {
-    interface DriftsmeldingRow {
+    type DriftsmeldingSelect = {
         id: number;
         severity: Severity;
         text: string;
@@ -11,28 +12,23 @@ declare module "knex/types/tables.js" {
         visible_in_soknad: boolean;
         visible_in_innsyn: boolean;
         visible_in_modia: boolean;
-    }
+    };
 
-    interface MalRow {
+    type DriftsmeldingInsert = Omit<DriftsmeldingSelect, "id" | "created_at">;
+    type DriftsmeldingUpdate = Partial<Omit<DriftsmeldingSelect, "id">>;
+
+    type TemplateSelect = {
         id: number;
         created_at: Date;
         title: string;
         text: string;
-    }
+    };
+
+    type TemplateInsert = Omit<TemplateSelect, "id" | "created_at">;
+    type TemplateUpdate = Partial<Omit<TemplateSelect, "id">>;
 
     interface Tables {
-        driftsmelding: Knex.CompositeTableType<
-            // Typen for select
-            DriftsmeldingRow,
-            // For insert
-            Omit<DriftsmeldingRow, "id" | "created_at">,
-            // For update
-            Partial<Omit<DriftsmeldingRow, "id">>
-        >;
-        meldingsmal: Knex.CompositeTableType<
-            MalRow,
-            Omit<DriftsmeldingRow, "id" | "created_at">,
-            Partial<Omit<DriftsmeldingRow, "id">>
-        >;
+        driftsmelding: Knex.CompositeTableType<DriftsmeldingSelect, DriftsmeldingInsert, DriftsmeldingUpdate>;
+        meldingsmal: Knex.CompositeTableType<TemplateSelect, TemplateInsert, TemplateUpdate>;
     }
 }

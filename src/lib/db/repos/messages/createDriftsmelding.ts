@@ -1,9 +1,7 @@
 "use server";
 
 import {database} from "@/lib/db/database";
-import {Driftsmelding} from "@/lib/api/types";
-
-export type NyDriftsmelding = Omit<Driftsmelding, "id" | "createdAt">;
+import {Driftsmelding, NewEntry} from "@/lib/api/types";
 
 export const createDriftsmelding = async ({
     severity,
@@ -12,7 +10,7 @@ export const createDriftsmelding = async ({
     visibleInModia,
     visibleInSoknad,
     expiresAt,
-}: NyDriftsmelding) => {
+}: NewEntry<Driftsmelding>) => {
     const [{id}] = await database("driftsmelding")
         .insert({
             text,
