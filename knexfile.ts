@@ -28,7 +28,7 @@ const config: Record<env, Knex.Config> = {
     development: {
         client: "postgresql",
         connection: {
-            database: "digisos-driftsmeldinger",
+            database: "driftsmeldinger",
             user: "postgres",
             password: "password",
             host: "localhost",
