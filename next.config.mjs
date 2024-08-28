@@ -3,7 +3,8 @@ const nextConfig = {
     experimental: {
         serverComponentsExternalPackages: ['knex'],
     },
-    basePath: '/sosialhjelp/driftsmeldinger'
+    basePath: '/sosialhjelp/driftsmeldinger',
+    swcMinify: false,
 };
 
 export default nextConfig;
