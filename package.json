@@ -11,6 +11,7 @@
     "knex": "knex"
   },
   "dependencies": {
+    "@navikt/aksel-icons": "^6.16.2",
     "@navikt/ds-css": "^6.16.2",
     "@navikt/ds-react": "^6.16.2",
     "@navikt/nav-dekoratoren-moduler": "^2.1.6",

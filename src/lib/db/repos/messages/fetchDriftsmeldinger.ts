@@ -1,5 +1,5 @@
 import {database} from "@/lib/db/database";
-import {Driftsmelding} from "@/lib/types/types";
+import {Driftsmelding} from "@/lib/api/types";
 
 export const fetchDriftsmeldinger = async (): Promise<Driftsmelding[]> => {
     const rows = await database("driftsmelding").whereNull("expires_at").orWhere("expires_at", ">", database.fn.now());
