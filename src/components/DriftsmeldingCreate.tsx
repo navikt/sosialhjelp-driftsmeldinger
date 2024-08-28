@@ -18,7 +18,7 @@ export const DriftsmeldingCreate = ({templates}: {templates: Template[]}) => {
     };
 
     return (
-        <div className={"flex gap-4 w-full [&>div]:basis-1/2"}>
+        <div className={"gap-4 w-full grid grid-cols-2"}>
             <div>
                 <Heading size={"small"} level={"2"} spacing>
                     Maler
