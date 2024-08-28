@@ -10,6 +10,7 @@
 
 .wmde-markdown {
   --color-canvas-default: transparent !important;
+  --color-fg-default: black !important;
 }
 
 :root {
