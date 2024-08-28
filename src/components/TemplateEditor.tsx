@@ -8,9 +8,13 @@ import {fetchTemplateById} from "@/lib/db/repos/templates/fetchTemplateById";
 import {deleteTemplateById} from "@/lib/db/repos/templates/deleteTemplateById";
 import {updateTemplateById} from "@/lib/db/repos/templates/updateTemplateById";
 
+type TemplateEditorProps = {
+    templateId?: number;
+};
+
 const MarkdownEditor = dynamic(() => import("@uiw/react-markdown-editor").then((mod) => mod.default), {ssr: false});
 
-export const TemplateEditor = forwardRef<HTMLDialogElement, {templateId?: number}>(({templateId}, ref) => {
+export const TemplateEditor = forwardRef<HTMLDialogElement, TemplateEditorProps>(({templateId}, ref) => {
     const [text, setText] = useState<string>("");
     const [title, setTitle] = useState<string>("");
     const [error, setError] = useState<string | null>(null);
