@@ -53,9 +53,14 @@ export const TemplateEditor = forwardRef<HTMLDialogElement, TemplateEditorProps>
         }
     };
 
+    const clear = () => {
+        setText("");
+        setTitle("");
+    };
+
     return (
         <>
-            <Modal ref={ref} aria-label={heading} className={"w-full"}>
+            <Modal ref={ref} aria-label={heading} className={"w-full"} onClose={clear}>
                 <Modal.Header>
                     <Heading size={"medium"}>{heading}</Heading>
                 </Modal.Header>
