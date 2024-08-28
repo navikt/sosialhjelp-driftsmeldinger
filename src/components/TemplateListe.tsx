@@ -3,7 +3,7 @@ import {Template} from "@/lib/api/types";
 import {Button} from "@navikt/ds-react";
 import {PlusIcon} from "@navikt/aksel-icons";
 
-export const TemplateListe = async ({
+export const TemplateListe = ({
     onSelect,
     onEdit,
     onCreate,

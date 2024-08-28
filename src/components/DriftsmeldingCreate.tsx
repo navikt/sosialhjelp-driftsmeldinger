@@ -7,7 +7,7 @@ import {useRef, useState} from "react";
 import {Template} from "@/lib/api/types";
 import {TemplateEditor} from "@/components/TemplateEditor";
 
-export const DriftsmeldingCreate = async ({templates}: {templates: Template[]}) => {
+export const DriftsmeldingCreate = ({templates}: {templates: Template[]}) => {
     const [templateMessage, setTemplateMessage] = useState<string | null>(null);
     const ref = useRef<HTMLDialogElement>(null);
     const [editTemplateId, setEditTemplateId] = useState<Template["id"] | undefined>(undefined);
