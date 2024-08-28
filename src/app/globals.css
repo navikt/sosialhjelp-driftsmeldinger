@@ -11,3 +11,7 @@
 .wmde-markdown {
   --color-canvas-default: transparent !important;
 }
+
+:root {
+  --driftsmeldinger-bakgrunn: var(--a-surface-subtle);
+}
