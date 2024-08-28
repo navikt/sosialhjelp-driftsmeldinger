@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import {forwardRef, useEffect, useState} from "react";
-import {Alert, Button, Label, Modal, TextField} from "@navikt/ds-react";
+import {Alert, Button, Heading, Label, Modal, TextField} from "@navikt/ds-react";
 import {createTemplate} from "@/lib/db/repos/templates/createTemplate";
 import {fetchTemplateById} from "@/lib/db/repos/templates/fetchTemplateById";
 import {deleteTemplateById} from "@/lib/db/repos/templates/deleteTemplateById";
@@ -55,7 +55,9 @@ export const TemplateEditor = forwardRef<HTMLDialogElement, {templateId?: number
     return (
         <>
             <Modal ref={ref} aria-label={heading} className={"w-full"}>
-                <Modal.Header>{heading}</Modal.Header>
+                <Modal.Header>
+                    <Heading size={"medium"}>{heading}</Heading>
+                </Modal.Header>
                 <Modal.Body className={"space-y-4 "}>
                     {error && <Alert variant={"error"}>{error}</Alert>}
                     <TextField
