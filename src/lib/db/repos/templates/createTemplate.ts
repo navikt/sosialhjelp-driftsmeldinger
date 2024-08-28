@@ -8,7 +8,11 @@ const TITLE_TOO_SHORT = "meldingsmal_title_check";
 
 const textEncoder = new TextEncoder();
 
-export const createTemplate = async (template: NewEntry<Template>): Promise<number> => {
+export type CreateSuccess = {status: "success"; id: number};
+export type UpdateSuccess = {status: "success"};
+export type CreateError = {status: "error"; message: string};
+
+export const createTemplate = async (template: NewEntry<Template>): Promise<CreateSuccess | CreateError> => {
     try {
         // Av en eller annen grunn må jeg manuelt konvertere UTF-16 som kommer inn til UTF-8.
         const encoded = {
@@ -20,10 +24,11 @@ export const createTemplate = async (template: NewEntry<Template>): Promise<numb
         const [{id}] = await database("meldingsmal")
             .insert(encoded as unknown as NewEntry<Template>)
             .returning("id");
-        return id;
+        return {status: "success", id};
     } catch (e: any) {
-        if (e.constraint === DUPLICATE_TITLE) throw new Error("En mal med denne tittelen finnes allerede.");
-        if (e.constraint === TITLE_TOO_SHORT) throw new Error("Tittelen kan ikke være blank.");
+        if (e.constraint === DUPLICATE_TITLE)
+            return {status: "error", message: "En mal med denne tittelen finnes allerede."};
+        if (e.constraint === TITLE_TOO_SHORT) return {status: "error", message: "Tittelen kan ikke være blank."};
 
         throw e;
     }

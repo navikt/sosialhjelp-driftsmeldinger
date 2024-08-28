@@ -32,14 +32,11 @@ export const TemplateEditor = forwardRef<HTMLDialogElement, TemplateEditorProps>
     }, [templateId]);
 
     const onSave = async () => {
-        try {
-            if (templateId) await updateTemplateById(templateId, {title, text});
-            else await createTemplate({title, text});
+        const data = {title, text};
+        const result = templateId ? await updateTemplateById(templateId, data) : await createTemplate(data);
 
-            location.reload();
-        } catch (e: any) {
-            setError(e?.message);
-        }
+        if (result.status === "error") setError(result.message);
+        else location.reload();
     };
 
     const onDelete = async () => {
