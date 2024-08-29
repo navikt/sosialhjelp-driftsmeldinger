@@ -13,6 +13,7 @@ export const createDriftsmelding = async ({
     visibleInModia,
     visibleInSoknad,
     expiresAt,
+    publishAt,
 }: NewEntry<Driftsmelding>) => {
     try {
         const [{id}] = await database("driftsmelding")
@@ -20,6 +21,7 @@ export const createDriftsmelding = async ({
                 text: textEncoder.encode(text) as unknown as string,
                 severity,
                 expires_at: expiresAt,
+                publish_at: publishAt,
                 visible_in_soknad: visibleInSoknad,
                 visible_in_innsyn: visibleInInnsyn,
                 visible_in_modia: visibleInModia,

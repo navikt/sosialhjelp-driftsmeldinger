@@ -9,6 +9,7 @@ declare module "knex/types/tables.js" {
         text: string;
         created_at: Date;
         expires_at: Date | null;
+        publish_at: Date | null;
         visible_in_soknad: boolean;
         visible_in_innsyn: boolean;
         visible_in_modia: boolean;

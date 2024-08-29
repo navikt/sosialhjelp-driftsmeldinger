@@ -55,6 +55,7 @@ export type Driftsmelding = {
     visibleInInnsyn: boolean;
     visibleInModia: boolean;
     expiresAt: Date | null;
+    publishAt: Date | null;
 };
 
 export type Template = {
