@@ -1,5 +1,6 @@
 import {database} from "@/lib/db/database";
 import {Driftsmelding} from "@/lib/api/types";
+import {driftsmeldingCamelCaseMapper} from "@/lib/db/mappers/driftsmeldingCamelCaseMapper";
 
 export const fetchActiveDriftsmeldinger = async (): Promise<Driftsmelding[]> => {
     const rows = await database("driftsmelding")
@@ -11,27 +12,5 @@ export const fetchActiveDriftsmeldinger = async (): Promise<Driftsmelding[]> => 
         })
         .orderBy("created_at", "asc");
 
-    return rows.map(
-        ({
-            created_at,
-            expires_at,
-            publish_at,
-            id,
-            severity,
-            text,
-            visible_in_innsyn,
-            visible_in_modia,
-            visible_in_soknad,
-        }) => ({
-            id,
-            text,
-            severity,
-            expiresAt: expires_at,
-            publishAt: publish_at,
-            createdAt: created_at,
-            visibleInInnsyn: visible_in_innsyn,
-            visibleInSoknad: visible_in_soknad,
-            visibleInModia: visible_in_modia,
-        })
-    );
+    return rows.map(driftsmeldingCamelCaseMapper);
 };

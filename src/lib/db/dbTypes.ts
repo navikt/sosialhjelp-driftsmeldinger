@@ -2,6 +2,8 @@ import {Knex} from "knex";
 import {Severity} from "@/lib/api/types";
 import {TemplateUpdate} from "knex/types/tables.js";
 
+export type RowMapper<Ttablerow, Tobject> = (row: Ttablerow) => Tobject;
+
 declare module "knex/types/tables.js" {
     type DriftsmeldingSelect = {
         id: number;
