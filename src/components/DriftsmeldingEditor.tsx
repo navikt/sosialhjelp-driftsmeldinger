@@ -7,6 +7,7 @@ import MarkdownPreview from "@uiw/react-markdown-preview";
 
 import dynamic from "next/dynamic";
 import {createDriftsmelding} from "@/lib/db/repos/messages/createDriftsmelding";
+import {PublishDatepicker} from "@/components/ui/PublishDatepicker";
 
 const MarkdownEditor = dynamic(() => import("@uiw/react-markdown-editor").then((mod) => mod.default), {ssr: false});
 
@@ -17,6 +18,8 @@ export const DriftsmeldingEditor = ({defaultText}: {defaultText?: string}) => {
     const [visibleInInnsyn, setVisibleInInnsyn] = useState<boolean>(false);
     const [visibleInModia, setVisibleInModia] = useState<boolean>(false);
     const [error, setError] = useState<string | null>(null);
+    const [publishAt, setPublishAt] = useState<Date | null>(null);
+    const [expiresAt, setExpiresAt] = useState<Date | null>(null);
 
     useEffect(() => setText(defaultText ?? ""), [defaultText]);
 
@@ -50,7 +53,7 @@ export const DriftsmeldingEditor = ({defaultText}: {defaultText?: string}) => {
                     <Checkbox onChange={({target: {checked}}) => setVisibleInInnsyn(checked)}>Innsyn</Checkbox>
                     <Checkbox onChange={({target: {checked}}) => setVisibleInModia(checked)}>Modia</Checkbox>
                 </div>
-                <MarkdownEditor height={"200px"} value={text} onChange={(value, viewUpdate) => setText(value)} />
+                <MarkdownEditor height={"200px"} value={text} onChange={(value, _) => setText(value)} />
 
                 <div className={"pb-4"}>
                     <h3 className={"pb-2"}>Forhåndsvisning</h3>
@@ -58,6 +61,8 @@ export const DriftsmeldingEditor = ({defaultText}: {defaultText?: string}) => {
                         <MarkdownPreview className={"!bg-transparent"} source={text} />
                     </Alert>
                 </div>
+                <PublishDatepicker legend={"Tidsinnstilt publisering"} onDateChange={setPublishAt} />
+                <PublishDatepicker legend={"Tidsinnstilt avpublisering"} onDateChange={setExpiresAt} />
 
                 <Button
                     onClick={async () => {
@@ -65,7 +70,8 @@ export const DriftsmeldingEditor = ({defaultText}: {defaultText?: string}) => {
                             await createDriftsmelding({
                                 text,
                                 severity,
-                                expiresAt: null,
+                                expiresAt,
+                                publishAt,
                                 visibleInModia,
                                 visibleInInnsyn,
                                 visibleInSoknad,
@@ -76,7 +82,7 @@ export const DriftsmeldingEditor = ({defaultText}: {defaultText?: string}) => {
                         }
                     }}
                 >
-                    Publiser
+                    Lagre
                 </Button>
             </div>
         </>

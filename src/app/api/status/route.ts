@@ -1,5 +1,5 @@
 import {NextResponse} from "next/server";
-import {fetchDriftsmeldinger} from "@/lib/db/repos/messages/fetchDriftsmeldinger";
+import {fetchActiveDriftsmeldinger} from "@/lib/db/repos/messages/fetchActiveDriftsmeldinger";
 
 export const dynamic = "force-dynamic";
 
@@ -20,5 +20,5 @@ export const dynamic = "force-dynamic";
  *
  */
 export async function GET(_request: Request) {
-    return NextResponse.json(await fetchDriftsmeldinger());
+    return NextResponse.json(await fetchActiveDriftsmeldinger());
 }

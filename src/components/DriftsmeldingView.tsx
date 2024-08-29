@@ -16,7 +16,7 @@ export const DriftsmeldingView = ({melding, className}: {melding: Driftsmelding;
                     <MarkdownPreview className={"!bg-transparent"} source={melding.text} />
                 </div>
             </Alert>
-            <div className={cx(className, "flex p-2 justify-between  gap-4 items-center")}>
+            <div className={cx(className, "flex p-2 justify-between gap-4 items-center")}>
                 <DriftsmeldingViewMetadata melding={melding} />
                 <SletteKnapp
                     onClick={async () => {

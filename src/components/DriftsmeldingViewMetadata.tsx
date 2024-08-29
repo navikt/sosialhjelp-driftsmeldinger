@@ -1,12 +1,14 @@
 import {Driftsmelding} from "@/lib/api/types";
-import {format} from "date-fns";
-import {nb} from "date-fns/locale";
+import {formatVisibilities} from "@/lib/formatVisibilities";
+import {formatDate} from "@/lib/formatDate";
 
 export const DriftsmeldingViewMetadata = ({melding}: {melding: Driftsmelding}) => (
-    <div>
-        <p>Opprettet: {format(melding.createdAt, "dd. MMMM yyyy HH:MM", {locale: nb})}</p>
-        <p>{melding.visibleInSoknad && "Meldingen vises i søknad"}</p>
-        <p>{melding.visibleInInnsyn && "Meldingen vises i innsyn"}</p>
-        <p>{melding.visibleInModia && "Meldingen vises i modia"}</p>
+    <div className={"grow space-y-1"}>
+        <p>Meldingen vises i {formatVisibilities(melding)}</p>
+        <div className={"grid grid-cols-3 w-full"}>
+            <p>Opprettet: {formatDate(melding.createdAt)}</p>
+            <p>Publisert: {melding.publishAt ? formatDate(melding.publishAt) : "umiddelbart"}</p>
+            <p>Avpubliseres: {melding.expiresAt ? formatDate(melding.expiresAt) : "manuelt"}</p>
+        </div>
     </div>
 );

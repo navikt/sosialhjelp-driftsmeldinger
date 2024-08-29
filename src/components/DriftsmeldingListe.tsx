@@ -1,5 +1,6 @@
+"use client";
+
 import {DriftsmeldingView} from "@/components/DriftsmeldingView";
-import {fetchDriftsmeldinger} from "@/lib/db/repos/messages/fetchDriftsmeldinger";
 import {Heading} from "@navikt/ds-react";
 import {Driftsmelding} from "@/lib/api/types";
 
