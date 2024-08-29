@@ -27,6 +27,10 @@
  *           type: string
  *           format: date-time
  *           description: Driftsmeldingen utløper (blir usynlig) etter dato
+ *         publishedAt:
+ *           type: string
+ *           format: date-time
+ *           description: Driftsmeldingen blir først synlig etter dato
  *         visibleInSoknad:
  *           description: Driftsmeldingen skal vises i søknad
  *           type: boolean
