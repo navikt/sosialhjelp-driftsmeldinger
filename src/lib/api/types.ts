@@ -82,3 +82,5 @@ export const Severity = ["info", "success", "error", "warning"] as const;
 export type Severity = (typeof Severity)[number];
 
 export type NewEntry<T> = Omit<T, "id" | "createdAt">;
+export const Audience = ["soknad", "innsyn", "modia"] as const;
+export type Audience = (typeof Audience)[number];

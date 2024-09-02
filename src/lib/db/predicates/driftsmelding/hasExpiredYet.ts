@@ -6,4 +6,6 @@ import {DriftsmeldingSelect} from "knex/types/tables.js";
 export const hasExpiredYet =
     (hasExpiredYet: boolean): Knex.QueryCallback =>
     (builder: Knex.QueryBuilder<DriftsmeldingSelect>) =>
-        builder.whereNull("expires_at").orWhere("expires_at", hasExpiredYet ? ">" : "<", database.fn.now());
+        hasExpiredYet
+            ? builder.whereNotNull("expires_at").andWhere("expires_at", "<=", database.fn.now())
+            : builder.whereNull("expires_at").orWhere("expires_at", ">=", database.fn.now());
