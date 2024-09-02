@@ -11,11 +11,6 @@ export const PublishDatepicker = ({
 }) => {
     const [showPicker, setShowPicker] = useState<boolean>(false);
 
-    const debugOnDateChange = (date: Date | null) => {
-        console.log("Date changed to", date);
-        onDateChange(date);
-    };
-
     return (
         <HStack justify={"space-between"} align={"end"}>
             <Checkbox
@@ -26,7 +21,7 @@ export const PublishDatepicker = ({
             >
                 <Label>{legend}</Label>
             </Checkbox>
-            <TimestampPicker disabled={!showPicker} onDateChange={debugOnDateChange} />
+            <TimestampPicker disabled={!showPicker} onDateChange={onDateChange} />
         </HStack>
     );
 };
