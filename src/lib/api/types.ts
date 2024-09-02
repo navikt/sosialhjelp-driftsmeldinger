@@ -80,6 +80,5 @@ export type Template = {
  */
 export const Severity = ["info", "success", "error", "warning"] as const;
 export type Severity = (typeof Severity)[number];
-export type NyDriftsmelding = Omit<Driftsmelding, "id" | "createdAt">;
 
 export type NewEntry<T> = Omit<T, "id" | "createdAt">;

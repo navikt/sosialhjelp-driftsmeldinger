@@ -15,4 +15,5 @@
 
 :root {
   --driftsmeldinger-bakgrunn: var(--a-surface-subtle);
+  --font-family: var(--a-font-family);
 }

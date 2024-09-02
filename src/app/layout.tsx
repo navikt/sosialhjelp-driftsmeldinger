@@ -1,7 +1,7 @@
 import type {Metadata} from "next";
-import "./globals.css";
 import "@navikt/ds-css";
-
+import "@mdxeditor/editor/style.css";
+import "./globals.css";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
