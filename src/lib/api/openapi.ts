@@ -3,7 +3,7 @@ import {createSwaggerSpec} from "next-swagger-doc";
 export const getApiDocs = async () =>
     createSwaggerSpec({
         apiFolder: "src/app/api",
-        schemaFolders: ["src/lib/types"],
+        schemaFolders: ["src/lib/api"],
         definition: {
             openapi: "3.0.0",
             info: {
