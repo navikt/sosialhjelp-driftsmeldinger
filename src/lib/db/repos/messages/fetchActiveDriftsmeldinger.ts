@@ -1,6 +1,6 @@
 import {database} from "@/lib/db/database";
 import {Driftsmelding} from "@/lib/api/types";
-import {driftsmeldingCamelCaseMapper} from "@/lib/db/mappers/driftsmeldingCamelCaseMapper";
+import {mapKeysToCamelCase} from "@/lib/db/mapKeysToCamelCase";
 
 export const fetchActiveDriftsmeldinger = async (): Promise<Driftsmelding[]> => {
     const rows = await database("driftsmelding")
@@ -12,5 +12,5 @@ export const fetchActiveDriftsmeldinger = async (): Promise<Driftsmelding[]> => 
         })
         .orderBy("created_at", "asc");
 
-    return rows.map(driftsmeldingCamelCaseMapper);
+    return rows.map(mapKeysToCamelCase);
 };

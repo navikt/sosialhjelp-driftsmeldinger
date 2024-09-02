@@ -1,0 +1,9 @@
+import {Knex} from "knex";
+import {database} from "@/lib/db/database";
+import {DriftsmeldingSelect} from "knex/types/tables.js";
+
+/** predicate: is "driftsmelding.expires_at" null or in the past? */
+export const hasExpiredYet =
+    (hasExpiredYet: boolean): Knex.QueryCallback =>
+    (builder: Knex.QueryBuilder<DriftsmeldingSelect>) =>
+        builder.whereNull("expires_at").orWhere("expires_at", hasExpiredYet ? ">" : "<", database.fn.now());

@@ -8,11 +8,11 @@ const TITLE_TOO_SHORT = "meldingsmal_title_check";
 
 const textEncoder = new TextEncoder();
 
-export type CreateSuccess = {status: "success"; id: number};
+export type InsertSuccess = {status: "success"; id: number};
 export type UpdateSuccess = {status: "success"};
-export type CreateError = {status: "error"; message: string};
+export type ServerActionError = {status: "error"; message: string};
 
-export const createTemplate = async (template: NewEntry<Template>): Promise<CreateSuccess | CreateError> => {
+export const createTemplate = async (template: NewEntry<Template>): Promise<InsertSuccess | ServerActionError> => {
     try {
         // Av en eller annen grunn må jeg manuelt konvertere UTF-16 som kommer inn til UTF-8.
         const encoded = {
