@@ -24,7 +24,7 @@ export default function InitializedMDXEditor({
 }: {editorRef: ForwardedRef<MDXEditorMethods> | null} & MDXEditorProps) {
     return (
         <MDXEditor
-            placeholder="Skriv innhold her..."
+            placeholder="Skriv tekst her..."
             plugins={[
                 // Example Plugin Usage
                 headingsPlugin(),

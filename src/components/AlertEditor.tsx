@@ -1,5 +1,5 @@
 import React, {forwardRef} from "react";
-import {MDXEditorMethods, MDXEditorProps} from "@mdxeditor/editor";
+import {MDXEditorMethods} from "@mdxeditor/editor";
 import {Alert, AlertProps} from "@navikt/ds-react";
 import {MarkdownEditor} from "@/components/MarkdownEditor";
 
@@ -10,7 +10,7 @@ type AlertEditorProps = {
 };
 
 export const AlertEditor = forwardRef<MDXEditorMethods, AlertEditorProps>(({markdown, onChange, variant}, ref) => (
-    <div className={"pt-16 relative"}>
+    <div className={"pt-14 relative"}>
         <Alert variant={variant}>
             <MarkdownEditor
                 ref={ref}

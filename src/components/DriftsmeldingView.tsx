@@ -1,28 +1,20 @@
-import MarkdownPreview from "@uiw/react-markdown-preview";
 import {Driftsmelding} from "@/lib/api/types";
-import {Alert} from "@navikt/ds-react";
-import cx from "classnames";
+import {Alert, Bleed, HStack} from "@navikt/ds-react";
 import {SletteKnapp} from "@/components/ui/SletteKnapp";
 import {DriftsmeldingViewMetadata} from "@/components/DriftsmeldingViewMetadata";
+import Markdown from "markdown-to-jsx";
+import {GrayBox} from "@/components/ui/GrayBox";
 
-export const DriftsmeldingView = ({
-    melding,
-    className,
-    onDelete,
-}: {
-    melding: Driftsmelding;
-    className?: string;
-    onDelete: () => void;
-}) => (
-    <div className={"bg-[--driftsmeldinger-bakgrunn] rounded-md"}>
-        <Alert variant={melding.severity!} className={"!border-0 !p-2 !rounded-none"}>
-            <div>
-                <MarkdownPreview className={"!bg-transparent"} source={melding.text} />
-            </div>
-        </Alert>
-        <div className={cx(className, "flex p-2 justify-between gap-4 items-center")}>
+export const DriftsmeldingView = ({melding, onDelete}: {melding: Driftsmelding; onDelete: () => void}) => (
+    <GrayBox>
+        <Bleed marginBlock={"4 0"} marginInline={"4"}>
+            <Alert variant={melding.severity} className={"!border-0 !p-2 !rounded-none !rounded-t-md"}>
+                <Markdown>{melding.text}</Markdown>
+            </Alert>
+        </Bleed>
+        <HStack className={"pt-4"} gap={"4"} justify={"space-between"} align={"end"}>
             <DriftsmeldingViewMetadata melding={melding} />
             <SletteKnapp onClick={onDelete} />
-        </div>
-    </div>
+        </HStack>
+    </GrayBox>
 );

@@ -1,5 +1,5 @@
 "use client";
-import {Alert, BodyShort, Button, Checkbox, HStack, Label} from "@navikt/ds-react";
+import {Alert, Button, Checkbox, HStack, Label, VStack} from "@navikt/ds-react";
 import React, {useEffect, useState} from "react";
 import {Driftsmelding, NewEntry, Severity} from "@/lib/api/types";
 import {createDriftsmelding} from "@/lib/db/repos/messages/createDriftsmelding";
@@ -7,6 +7,7 @@ import {PublishDatepicker} from "@/components/ui/PublishDatepicker";
 import {MDXEditorMethods} from "@mdxeditor/editor";
 import {AlertEditor} from "@/components/AlertEditor";
 import {VariantSelector} from "@/components/VariantSelector";
+import {GrayBox} from "@/components/ui/GrayBox";
 
 export const DriftsmeldingEditor = ({defaultText}: {defaultText?: string}) => {
     const editorRef = React.createRef<MDXEditorMethods>();
@@ -22,6 +23,9 @@ export const DriftsmeldingEditor = ({defaultText}: {defaultText?: string}) => {
     useEffect(() => {
         setText(defaultText ?? "");
         editorRef.current?.setMarkdown(defaultText ?? "");
+        // Vi vil ikke at denne skal trigge dersom editorRef.current endrer seg,
+        // så vi overstyrer advarselen.
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [defaultText]);
 
     const create = async () => {
@@ -45,26 +49,30 @@ export const DriftsmeldingEditor = ({defaultText}: {defaultText?: string}) => {
     };
 
     return (
-        <div className={"p-4 space-y-4 bg-[--driftsmeldinger-bakgrunn]"}>
-            {error && (
-                <Alert variant="error" title="Feil">
-                    <code>{error}</code>
-                </Alert>
-            )}
+        <GrayBox>
+            <VStack gap={"2"}>
+                {error && (
+                    <Alert variant="error" title="Feil">
+                        <code>{error}</code>
+                    </Alert>
+                )}
 
-            <AlertEditor variant={severity} markdown={text} onChange={setText} />
-            <VariantSelector variant={severity} setVariant={setSeverity} />
-            <HStack align={"center"}>
-                <Label className={"w-24"}>Vis i:</Label>
-                <HStack gap={"8"}>
-                    <Checkbox onChange={({target: {checked}}) => setVisibleInSoknad(checked)}>Søknad</Checkbox>
-                    <Checkbox onChange={({target: {checked}}) => setVisibleInInnsyn(checked)}>Innsyn</Checkbox>
-                    <Checkbox onChange={({target: {checked}}) => setVisibleInModia(checked)}>Modia</Checkbox>
+                <AlertEditor ref={editorRef} variant={severity} markdown={text} onChange={setText} />
+                <VariantSelector variant={severity} setVariant={setSeverity} />
+                <HStack align={"center"}>
+                    <Label className={"w-24"}>Vis i:</Label>
+                    <HStack gap={"8"}>
+                        <Checkbox onChange={({target: {checked}}) => setVisibleInSoknad(checked)}>Søknad</Checkbox>
+                        <Checkbox onChange={({target: {checked}}) => setVisibleInInnsyn(checked)}>Innsyn</Checkbox>
+                        <Checkbox onChange={({target: {checked}}) => setVisibleInModia(checked)}>Modia</Checkbox>
+                    </HStack>
                 </HStack>
-            </HStack>
-            <PublishDatepicker legend={"Tidsinnstilt publisering"} onDateChange={setPublishAt} />
-            <PublishDatepicker legend={"Tidsinnstilt avpublisering"} onDateChange={setExpiresAt} />
-            <Button onClick={create}>Lagre</Button>
-        </div>
+                <PublishDatepicker legend={"Tidsinnstilt publisering"} onDateChange={setPublishAt} />
+                <PublishDatepicker legend={"Tidsinnstilt avpublisering"} onDateChange={setExpiresAt} />
+                <div className={"ml-auto"}>
+                    <Button onClick={create}>Lagre</Button>
+                </div>
+            </VStack>
+        </GrayBox>
     );
 };
