@@ -1,30 +1,24 @@
 "use client";
 
 import {DriftsmeldingView} from "@/components/DriftsmeldingView";
-import {Heading} from "@navikt/ds-react";
 import {Driftsmelding} from "@/lib/api/types";
 import {deleteDriftsmeldingById} from "@/lib/db/repos/messages/deleteDriftsmeldingById";
 import {useState} from "react";
+import {BodyShort, VStack} from "@navikt/ds-react";
 
-export const DriftsmeldingListe = async ({meldinger}: {meldinger: Driftsmelding[]}) => {
+export const DriftsmeldingListe = ({meldinger}: {meldinger: Driftsmelding[]}) => {
     const [meldingsliste, setMeldingsliste] = useState<Driftsmelding[]>(meldinger);
+
+    const removeFromState = (meldingsId: number) => () => setMeldingsliste((l) => l.filter((m) => m.id !== meldingsId));
+    const onDelete = (id: number) => () => deleteDriftsmeldingById(id).then(removeFromState(id));
+
+    if (!meldingsliste.length) return <BodyShort>Ingen meldinger</BodyShort>;
+
     return (
-        <div className={"space-y-4"}>
-            {meldingsliste.length ? (
-                meldingsliste.map((melding) => (
-                    <DriftsmeldingView
-                        key={melding.id}
-                        melding={melding}
-                        onDelete={() =>
-                            deleteDriftsmeldingById(melding.id).then(() =>
-                                setMeldingsliste((liste) => liste.filter(({id}) => id !== melding.id))
-                            )
-                        }
-                    />
-                ))
-            ) : (
-                <p>Ingen aktive meldinger</p>
-            )}
-        </div>
+        <VStack gap={"4"}>
+            {meldingsliste.map((melding) => (
+                <DriftsmeldingView key={melding.id} melding={melding} onDelete={onDelete(melding.id)} />
+            ))}
+        </VStack>
     );
 };
