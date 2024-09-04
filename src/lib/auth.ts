@@ -1,6 +1,7 @@
 import {getToken, validateToken} from "@navikt/oasis";
 import {headers} from "next/headers";
 import {jwtDecode, JwtPayload} from "jwt-decode";
+import {logger} from "@navikt/next-logger";
 
 const DIGISOS_DRIFTSMELDINGER_GROUP = "47d0e2d1-3c77-4901-8122-56d0c896c425";
 
@@ -29,16 +30,19 @@ export const getSessionLevel = async (): Promise<SessionLevel> => {
     }
 
     const token = getToken(headers());
+    logger.info("Got token", {token});
     if (!token) return "guest";
 
     const validation = await validateToken(token);
+    logger.info("Token validation", {validation});
     if (!validation.ok) return "invalid";
 
     const decoded = jwtDecode<WonderwallJwtPayload>(token);
-    console.log({decoded});
+    logger.info({decoded});
     if (!decoded.groups) return "guest";
 
     const groups = JSON.parse(decoded.groups);
+    logger.info({groups});
 
     if (groups.includes(DIGISOS_DRIFTSMELDINGER_GROUP)) return "admin";
     return "guest";
