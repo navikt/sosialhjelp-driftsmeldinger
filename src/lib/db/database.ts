@@ -1,6 +1,7 @@
 import {Knex} from "knex";
 
-const config = require("../../../knexfile");
+// @ts-ignore
+import config from "../../../knexfile";
 
 const env = process.env.NODE_ENV === "production" ? "production" : "development";
 

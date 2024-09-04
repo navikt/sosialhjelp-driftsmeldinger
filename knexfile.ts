@@ -1,31 +1,41 @@
 import type {Knex} from "knex";
 import * as fs from "node:fs";
 
-type env = "production" | "development";
+type env = "test" | "production" | "development";
 
-let connection: Knex.PgConnectionConfig = {};
+const getProdConnection = () => ({
+    host: process.env.POSTGRES_HOST,
+    port: parseInt(process.env.POSTGRES_PORT!),
+    user: process.env.POSTGRES_USERNAME,
+    password: process.env.POSTGRES_PASSWORD,
+    database: process.env.POSTGRES_DATABASE,
 
-if (process.env.POSTGRES_USERNAME) {
-    connection = {
-        host: process.env.POSTGRES_HOST,
-        port: parseInt(process.env.POSTGRES_PORT!),
-        user: process.env.POSTGRES_USERNAME,
-        password: process.env.POSTGRES_PASSWORD,
-        database: process.env.POSTGRES_DATABASE,
+    ssl: {
+        checkServerIdentity: (_: any, __: any) => undefined,
+        rejectUnauthorized: false,
+        cert: fs.readFileSync(process.env.POSTGRES_SSLCERT!).toString(),
+        key: fs.readFileSync(process.env.POSTGRES_SSLKEY!).toString(),
+        ca: fs.readFileSync(process.env.POSTGRES_SSLROOTCERT!).toString(),
+        host: `${process.env.GCP_TEAM_PROJECT_ID}:${process.env.NAIS_APP_NAME}`,
+    },
+});
 
-        ssl: {
-            checkServerIdentity: (_, __) => undefined,
-            rejectUnauthorized: false,
-            cert: fs.readFileSync(process.env.POSTGRES_SSLCERT!).toString(),
-            key: fs.readFileSync(process.env.POSTGRES_SSLKEY!).toString(),
-            ca: fs.readFileSync(process.env.POSTGRES_SSLROOTCERT!).toString(),
-            host: `${process.env.GCP_TEAM_PROJECT_ID}:${process.env.NAIS_APP_NAME}`,
-        },
-    };
-}
+const defaultConfig = {
+    migrations: {
+        tableName: "knex_migrations",
+    },
+};
 
 const config: Record<env, Knex.Config> = {
+    test: {
+        ...defaultConfig,
+        client: "sqlite3",
+        connection: {
+            filename: ":memory:",
+        },
+    },
     development: {
+        ...defaultConfig,
         client: "postgresql",
         connection: {
             database: "driftsmeldinger",
@@ -38,22 +48,16 @@ const config: Record<env, Knex.Config> = {
             min: 2,
             max: 10,
         },
-        migrations: {
-            tableName: "knex_migrations",
-        },
     } as Knex.Config,
 
     production: {
+        ...defaultConfig,
         client: "pg",
-        connection,
+        connection: process.env.POSTGRES_USERNAME && getProdConnection(),
         pool: {
             min: 2,
             max: 10,
         },
-        migrations: {
-            tableName: "knex_migrations",
-        },
-        debug: true,
     },
 } as const;
 
