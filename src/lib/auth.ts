@@ -5,7 +5,7 @@ import {jwtDecode, JwtPayload} from "jwt-decode";
 const DIGISOS_DRIFTSMELDINGER_GROUP = "47d0e2d1-3c77-4901-8122-56d0c896c425";
 
 // This is not an exhaustive definition.
-type WonderwallJwtPayload = JwtPayload & {groups?: string[]; name?: string};
+type WonderwallJwtPayload = JwtPayload & {groups?: string; name?: string};
 
 export type LoginStatus = "guest" | "invalid" | "admin";
 
@@ -24,7 +24,10 @@ export const getAuthStatus = async (): Promise<LoginStatus> => {
     if (!validation.ok) return "invalid";
 
     const decoded = jwtDecode<WonderwallJwtPayload>(token);
+    if (!decoded.groups) return "guest";
 
-    if (decoded.groups?.includes(DIGISOS_DRIFTSMELDINGER_GROUP)) return "admin";
+    const groups = JSON.parse(decoded.groups);
+
+    if (groups.includes(DIGISOS_DRIFTSMELDINGER_GROUP)) return "admin";
     return "guest";
 };
