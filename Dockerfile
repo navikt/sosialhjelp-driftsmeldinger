@@ -1,4 +1,4 @@
-FROM node:22-alpine AS dependencies
+FROM node:20-alpine AS dependencies
 
 WORKDIR /app
 COPY package.json .
@@ -8,7 +8,7 @@ COPY .npmrc.dockerbuild .npmrc
 RUN --mount=type=secret,id=NODE_AUTH_TOKEN NODE_AUTH_TOKEN=$(cat /run/secrets/NODE_AUTH_TOKEN) \
     npm ci --prefer-offline --no-audit
 
-FROM node:22-alpine AS builder
+FROM node:20-alpine AS builder
 
 ENV NEXT_TELEMETRY_DISABLED=1
 WORKDIR /app
@@ -18,7 +18,7 @@ COPY . .
 RUN npm run build
 
 
-FROM node:22-bookworm AS release
+FROM node:20-bookworm AS release
 
 ENV PORT=8080
 ENV HOSTNAME=0.0.0.0
