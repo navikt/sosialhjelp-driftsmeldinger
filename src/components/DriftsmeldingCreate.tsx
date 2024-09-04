@@ -1,6 +1,6 @@
 "use client";
 
-import {Heading} from "@navikt/ds-react";
+import {Heading, HGrid} from "@navikt/ds-react";
 import {TemplateListe} from "@/components/TemplateListe";
 import {DriftsmeldingEditor} from "@/components/DriftsmeldingEditor";
 import {useRef, useState} from "react";
@@ -18,7 +18,7 @@ export const DriftsmeldingCreate = ({templates}: {templates: Template[]}) => {
     };
 
     return (
-        <div className={"gap-4 w-full grid grid-cols-2"}>
+        <HGrid gap={"4"} columns={{lg: 2}}>
             <div>
                 <Heading size={"small"} level={"2"} spacing>
                     Maler
@@ -38,6 +38,6 @@ export const DriftsmeldingCreate = ({templates}: {templates: Template[]}) => {
 
                 <DriftsmeldingEditor defaultText={templateMessage ?? undefined} />
             </div>
-        </div>
+        </HGrid>
     );
 };

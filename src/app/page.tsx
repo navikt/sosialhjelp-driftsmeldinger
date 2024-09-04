@@ -12,12 +12,11 @@ export default async function Home() {
     const templates = await fetchTemplates();
     const meldinger = await fetchActiveDriftsmeldinger();
     const pendingMeldinger = await fetchPendingDriftsmeldinger();
-
     const authStatus: LoginStatus = process.env.NEXT_PUBLIC_DISABLE_AUTH === "true" ? "admin" : await getAuthStatus();
 
     return (
-        <Page>
-            <header className={"max-w-7xl mx-auto py-8"}>
+        <Page className={"p-4 lg:p-8"}>
+            <header className={"max-w-7xl mx-auto"}>
                 <Heading size={"xlarge"} level={"1"} spacing>
                     🔥 Digisos driftsmeldinger
                 </Heading>
