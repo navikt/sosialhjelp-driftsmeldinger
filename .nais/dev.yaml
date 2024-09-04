@@ -26,16 +26,14 @@ spec:
   azure:
     application:
       enabled: true
-      allowAllUsers: false
+      allowAllUsers: true
       claims:
         groups:
           - id: "47d0e2d1-3c77-4901-8122-56d0c896c425" # Digisos-driftsmeldinger
       tenant: nav.no
     sidecar:
       enabled: true
-      autoLogin: true
-      autoLoginIgnorePaths:
-        - /sosialhjelp/driftsmeldinger/api/status
+      autoLogin: false
   gcp:
     sqlInstances:
       - type: POSTGRES_15

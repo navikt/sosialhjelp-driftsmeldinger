@@ -1,9 +1,11 @@
+export const BASE_PATH = "/sosialhjelp/driftsmeldinger";
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
     experimental: {
         serverComponentsExternalPackages: ['knex'],
     },
-    basePath: '/sosialhjelp/driftsmeldinger',
+    basePath: BASE_PATH,
     swcMinify: false,
 };
 
