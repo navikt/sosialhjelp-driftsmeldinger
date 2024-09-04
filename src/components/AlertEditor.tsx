@@ -6,7 +6,7 @@ import {MarkdownEditor} from "@/components/MarkdownEditor";
 type AlertEditorProps = {
     variant: AlertProps["variant"];
     markdown: string;
-    onChange: (value: ((prevState: string) => string) | string) => void;
+    onChange: React.Dispatch<React.SetStateAction<string>>;
 };
 
 export const AlertEditor = forwardRef<MDXEditorMethods, AlertEditorProps>(({markdown, onChange, variant}, ref) => (

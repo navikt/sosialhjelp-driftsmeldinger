@@ -2,7 +2,7 @@
 // MarkdownEditor.tsx
 
 // This is the only place InitializedMDXEditor is imported directly.
-import {forwardRef, Suspense} from "react";
+import {forwardRef} from "react";
 import dynamic from "next/dynamic";
 import {MDXEditorMethods, MDXEditorProps} from "@mdxeditor/editor";
 

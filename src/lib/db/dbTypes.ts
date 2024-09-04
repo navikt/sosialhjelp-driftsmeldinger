@@ -1,8 +1,5 @@
 import {Knex} from "knex";
 import {Severity} from "@/lib/api/types";
-import {TemplateUpdate} from "knex/types/tables.js";
-
-export type RowMapper<Ttablerow, Tobject> = (row: Ttablerow) => Tobject;
 
 declare module "knex/types/tables.js" {
     type DriftsmeldingSelect = {
@@ -30,6 +27,7 @@ declare module "knex/types/tables.js" {
     type TemplateInsert = Omit<TemplateSelect, "id" | "created_at">;
     type TemplateUpdate = Partial<Omit<TemplateSelect, "id">>;
 
+    // eslint-disable-next-line no-unused-vars
     interface Tables {
         driftsmelding: Knex.CompositeTableType<DriftsmeldingSelect, DriftsmeldingInsert, DriftsmeldingUpdate>;
         meldingsmal: Knex.CompositeTableType<TemplateSelect, TemplateInsert, TemplateUpdate>;

@@ -1,4 +1,4 @@
-import {ReactNode, useState} from "react";
+import {Dispatch, ReactNode, SetStateAction, useState} from "react";
 import {Checkbox, HStack, Label} from "@navikt/ds-react";
 import {TimestampPicker} from "@/components/ui/TimestampPicker";
 
@@ -7,7 +7,7 @@ export const PublishDatepicker = ({
     onDateChange,
 }: {
     legend: ReactNode;
-    onDateChange: (date: Date | null) => void;
+    onDateChange: Dispatch<SetStateAction<Date | null>>;
 }) => {
     const [showPicker, setShowPicker] = useState<boolean>(false);
 
