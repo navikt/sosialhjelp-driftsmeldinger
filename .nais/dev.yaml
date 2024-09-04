@@ -9,7 +9,7 @@ spec:
   image: {{image}}
   port: 8080
   ingresses:
-    - "https://digisos.intern.dev.nav.no/sosialhjelp/driftsmeldinger"
+    - "https://digisos.ekstern.dev.nav.no/sosialhjelp/driftsmeldinger"
   liveness:
     path: /sosialhjelp/driftsmeldinger/api/internal/isAlive
   readiness:
