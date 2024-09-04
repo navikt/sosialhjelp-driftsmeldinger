@@ -1,9 +1,9 @@
-import {LoginStatus} from "@/lib/auth";
+import {SessionLevel} from "@/lib/auth";
 import {ReactNode} from "react";
 import {BodyShort, Link} from "@navikt/ds-react";
 import {BASE_PATH} from "../../next.config.mjs";
 
-export const RequireAdmin = async ({authStatus, children}: {authStatus: LoginStatus; children: ReactNode}) => {
+export const RequireAdmin = async ({authStatus, children}: {authStatus: SessionLevel; children: ReactNode}) => {
     switch (authStatus) {
         case "admin":
             return <>{children}</>;

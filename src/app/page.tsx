@@ -3,7 +3,7 @@ import {Suspense} from "react";
 import {Heading, Page, VStack} from "@navikt/ds-react";
 import {fetchActiveDriftsmeldinger} from "@/lib/db/repos/messages/fetchActiveDriftsmeldinger";
 import {fetchPendingDriftsmeldinger} from "@/lib/db/repos/messages/fetchPendingDriftsmeldinger";
-import {getAuthStatus, LoginStatus} from "@/lib/auth";
+import {getSessionLevel} from "@/lib/auth";
 import {RequireAdmin} from "@/components/RequireAdmin";
 import {fetchTemplates} from "@/lib/db/repos/templates/fetchTemplates";
 import {DriftsmeldingCreate} from "@/components/DriftsmeldingCreate";
@@ -12,7 +12,7 @@ export default async function Home() {
     const templates = await fetchTemplates();
     const meldinger = await fetchActiveDriftsmeldinger();
     const pendingMeldinger = await fetchPendingDriftsmeldinger();
-    const authStatus: LoginStatus = process.env.NEXT_PUBLIC_DISABLE_AUTH === "true" ? "admin" : await getAuthStatus();
+    const authStatus = await getSessionLevel();
 
     return (
         <Page className={"p-4 lg:p-8"}>

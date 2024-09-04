@@ -7,16 +7,27 @@ const DIGISOS_DRIFTSMELDINGER_GROUP = "47d0e2d1-3c77-4901-8122-56d0c896c425";
 // This is not an exhaustive definition.
 type WonderwallJwtPayload = JwtPayload & {groups?: string; name?: string};
 
-export type LoginStatus = "guest" | "invalid" | "admin";
+export const SessionLevel = ["guest", "invalid", "admin"] as const;
+export type SessionLevel = (typeof SessionLevel)[number];
 
 /**
  * Get the current wonderwall authentication status using oasis.
  *
+ * @returns The contents of NEXT_PUBLIC_OVERRIDE_ROLE if it is set.
  * @returns "admin" if the user is authenticated and is in group DIGISOS_DRIFTSMELDINGER_GROUP.
  * @returns "guest" if no token is present, or not in group DIGISOS_DRIFTSMELDINGER_GROUP.
  * @returns "invalid" if the token is invalid.
  **/
-export const getAuthStatus = async (): Promise<LoginStatus> => {
+export const getSessionLevel = async (): Promise<SessionLevel> => {
+    const override = process.env.NEXT_PUBLIC_OVERRIDE_ROLE;
+
+    if (override?.length) {
+        if (!SessionLevel.includes(override as SessionLevel)) {
+            throw new Error(`Invalid NEXT_PUBLIC_OVERRIDE_ROLE: ${override}`);
+        }
+        return override as SessionLevel;
+    }
+
     const token = getToken(headers());
     if (!token) return "guest";
 
