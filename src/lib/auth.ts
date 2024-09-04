@@ -45,9 +45,8 @@ export const getSessionLevel = async (): Promise<SessionLevel> => {
     logger.info(`Decoded: ${JSON.stringify(decoded, null, 2)}`);
     if (!decoded.groups) return "guest";
 
-    const groups = JSON.parse(decoded.groups);
-    logger.info(`Groups: ${groups}`);
+    logger.info(`Groups: ${decoded.groups}`);
 
-    if (groups.includes(DIGISOS_DRIFTSMELDINGER_GROUP)) return "admin";
+    if (decoded.groups.includes(DIGISOS_DRIFTSMELDINGER_GROUP)) return "admin";
     return "guest";
 };
