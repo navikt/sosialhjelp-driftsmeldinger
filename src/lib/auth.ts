@@ -35,6 +35,7 @@ export const getSessionLevel = async (): Promise<SessionLevel> => {
     if (!validation.ok) return "invalid";
 
     const decoded = jwtDecode<WonderwallJwtPayload>(token);
+    console.log({decoded});
     if (!decoded.groups) return "guest";
 
     const groups = JSON.parse(decoded.groups);
