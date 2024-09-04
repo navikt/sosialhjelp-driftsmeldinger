@@ -28,25 +28,16 @@ const SEEDS: Omit<DriftsmeldingSelect, "created_at">[] = [
 ];
 
 describe("hasExpiredYet Integration Test", () => {
-    beforeAll(async () => {
-        await database.migrate.latest();
-    });
-
-    afterAll(async () => {
-        await database.destroy();
-    });
-
+    beforeAll(async () => await database.migrate.latest());
+    afterAll(async () => await database.destroy());
     beforeEach(async () => {
-        // Clean the table before each test to ensure a fresh state
         await database("driftsmelding").truncate();
-
         await database<Pick<DriftsmeldingSelect, "id" | "expires_at">>("driftsmelding").insert(SEEDS);
     });
 
     it("should return expired records when hasExpiredYet is true", async () => {
         const results = await database("driftsmelding").where(hasExpiredYet(true));
 
-        console.log(results);
         // Expect only the expired record (id 1) to be returned
         expect(results).toHaveLength(1);
         expect(results[0].id).toBe(1);
