@@ -20,7 +20,8 @@ export type SessionLevel = (typeof SessionLevel)[number];
  * @returns "invalid" if the token is invalid.
  **/
 export const getSessionLevel = async (): Promise<SessionLevel> => {
-    const override = process.env.NEXT_PUBLIC_OVERRIDE_ROLE;
+    let override: string | undefined;
+    //= undefined; // process.env.NEXT_PUBLIC_OVERRIDE_ROLE;
 
     if (override?.length) {
         if (!SessionLevel.includes(override as SessionLevel)) {
@@ -28,21 +29,24 @@ export const getSessionLevel = async (): Promise<SessionLevel> => {
         }
         return override as SessionLevel;
     }
+    headers().forEach((key, value) => {
+        logger.info(`Got header ${key}: ${value}`);
+    });
 
     const token = getToken(headers());
-    logger.info("Got token", {token});
+    logger.info(`Got token ${token}`);
     if (!token) return "guest";
 
     const validation = await validateToken(token);
-    logger.info("Token validation", {validation});
+    logger.info(`Token validation: ${validation}`);
     if (!validation.ok) return "invalid";
 
     const decoded = jwtDecode<WonderwallJwtPayload>(token);
-    logger.info({decoded});
+    logger.info(`Decoded: ${JSON.stringify(decoded, null, 2)}`);
     if (!decoded.groups) return "guest";
 
     const groups = JSON.parse(decoded.groups);
-    logger.info({groups});
+    logger.info(`Groups: ${groups}`);
 
     if (groups.includes(DIGISOS_DRIFTSMELDINGER_GROUP)) return "admin";
     return "guest";
