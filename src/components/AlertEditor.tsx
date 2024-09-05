@@ -17,7 +17,7 @@ export const AlertEditor = forwardRef<MDXEditorMethods, AlertEditorProps>(({mark
                 className={
                     "[&>.mdxeditor-toolbar]:absolute [&>.mdxeditor-toolbar]:left-0 [&>.mdxeditor-toolbar]:border-2 [&>.mdxeditor-toolbar]:border-[--a-border-subtle] w-full"
                 }
-                contentEditableClassName={"!w-[370px] !p-0 text-md"}
+                contentEditableClassName={"!w-[370px] !p-0"}
                 markdown={markdown}
                 onChange={onChange}
             />

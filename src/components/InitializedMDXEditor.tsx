@@ -5,6 +5,8 @@ import {
     headingsPlugin,
     listsPlugin,
     quotePlugin,
+    linkDialogPlugin,
+    linkPlugin,
     thematicBreakPlugin,
     markdownShortcutPlugin,
     MDXEditor,
@@ -27,9 +29,13 @@ export default function InitializedMDXEditor({
             placeholder="Skriv tekst her..."
             plugins={[
                 // Example Plugin Usage
-                headingsPlugin(),
+                headingsPlugin({
+                    allowedHeadingLevels: [2, 3, 4, 5],
+                }),
                 listsPlugin(),
                 quotePlugin(),
+                linkPlugin(),
+                linkDialogPlugin(),
                 thematicBreakPlugin(),
                 markdownShortcutPlugin(),
                 toolbarPlugin({
