@@ -2,7 +2,6 @@ import {getToken} from "@navikt/oasis";
 import {headers} from "next/headers";
 import {JwtPayload} from "jwt-decode";
 import {validateAzureToken} from "@navikt/oasis/dist/validate";
-import {logger} from "@navikt/next-logger";
 
 const DIGISOS_DRIFTSMELDINGER_GROUP = "47d0e2d1-3c77-4901-8122-56d0c896c425";
 
@@ -31,13 +30,12 @@ export const getSessionLevel = async (): Promise<SessionLevel> => {
     }
 
     const token = getToken(headers());
-    if (!token) return "guest";
+    if (!token) return "invalid";
 
     const validation = await validateAzureToken(token);
     if (!validation.ok) return "invalid";
 
     const payload = validation.payload as WonderwallJwtPayload;
-    logger.info(payload, "Got payload from wonderwall");
 
     if (!payload.groups) return "guest";
 
