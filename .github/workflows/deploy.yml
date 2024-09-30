@@ -1,22 +1,17 @@
-name: "Build Image and Deploy"
-run-name: Deploying ${{ github.ref_name }} to ${{ matrix.env_name }}
+name: "Build image and deploy"
+run-name: Deploying ${{ github.ref_name }} to ${{ github.event.inputs.environment }}
+
 on:
-  push:
-    branches:
-      - "main"
-  workflow_dispatch:
+  workflow_call:
     inputs:
       branch:
         description: 'Branch to deploy'
         required: true
-        default: 'main'
+        type: string
       environment:
         description: 'Environment to deploy to (dev-gcp or prod-gcp)'
         required: true
-        default: 'dev-gcp'
-        options:
-          - dev-gcp
-          - prod-gcp
+        type: string
 
 env:
   DOCKER_IMAGE: ghcr.io/${{ github.repository }}/${{ github.event.repository.name }}
@@ -35,7 +30,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.branch || 'main' }}
+          ref: ${{ inputs.branch }}
 
       - name: Push docker image to GAR
         uses: nais/docker-build-push@v0
@@ -43,17 +38,17 @@ jobs:
         with:
           team: teamdigisos
           identity_provider: ${{ secrets.NAIS_WORKLOAD_IDENTITY_PROVIDER }}
-          project_id: ${{ vars.NAIS_MANAGEMENT_PROJECT_ID }}
+          project_id: ${{ secrets.NAIS_MANAGEMENT_PROJECT_ID }}
           build_secrets: |
             NODE_AUTH_TOKEN=${{ secrets.READER_TOKEN }}
 
-      - name: "Deploy to ${{ matrix.env_name }}"
+      - name: "Deploy to ${{ inputs.environment }}"
         uses: nais/deploy/actions/deploy@v2
         env:
           APIKEY: ${{ secrets.NAIS_DEPLOY_APIKEY }}
           RESOURCE: .nais/nais.yaml
-          CLUSTER: ${{ matrix.env_name }}
+          CLUSTER: ${{ inputs.environment }}
           REF: ${{ github.sha }}
           PRINT_PAYLOAD: true
           IMAGE: ${{ steps.docker-build-push.outputs.image }}
-          VARS: .nais/vars/${{ matrix.env_name }}.yaml
+          VARS: .nais/vars/${{ inputs.environment }}.yaml

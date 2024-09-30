@@ -1,0 +1,17 @@
+name: "Deploy after push to main"
+
+on:
+  push:
+    branches:
+      - "main"
+
+jobs:
+  deploy-gcp:
+    strategy:
+      matrix:
+        environment: [dev-gcp, prod-gcp]
+
+    uses: ./.github/workflows/deploy.yml
+    with:
+      branch: "main"
+      environment: ${{ matrix.environment }}

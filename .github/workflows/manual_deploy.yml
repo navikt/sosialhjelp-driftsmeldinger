@@ -1,0 +1,21 @@
+name: "Manually triggered deploy"
+
+on:
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: 'Branch to deploy'
+        required: true
+        default: 'main'
+      environment:
+        description: 'Environment to deploy to (valid options: dev-gcp, prod-gcp)'
+        required: true
+        default: 'dev-gcp'
+        type: string
+
+jobs:
+  deploy-gcp:
+    uses: ./.github/workflows/deploy.yml
+    with:
+      branch: ${{ github.event.inputs.branch }}
+      environment: ${{ github.event.inputs.environment }}
