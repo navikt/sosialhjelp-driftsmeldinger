@@ -15,3 +15,6 @@ jobs:
     with:
       branch: "main"
       environment: ${{ matrix.environment }}
+    permissions:
+      contents: read
+      id-token: write

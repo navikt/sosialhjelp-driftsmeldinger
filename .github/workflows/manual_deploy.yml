@@ -19,3 +19,6 @@ jobs:
     with:
       branch: ${{ github.event.inputs.branch }}
       environment: ${{ github.event.inputs.environment }}
+    permissions:
+      contents: read
+      id-token: write
