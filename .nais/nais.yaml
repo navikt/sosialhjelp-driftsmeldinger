@@ -9,7 +9,9 @@ spec:
   image: {{image}}
   port: 8080
   ingresses:
-    - "https://digisos.ekstern.dev.nav.no/sosialhjelp/driftsmeldinger"
+    {{#each ingresses as |url|}}
+    - {{url}}
+    {{/each}}
   liveness:
     path: /sosialhjelp/driftsmeldinger/api/internal/isAlive
   readiness:
@@ -29,7 +31,9 @@ spec:
       allowAllUsers: true
       claims:
         groups:
-          - id: "47d0e2d1-3c77-4901-8122-56d0c896c425" # Digisos-driftsmeldinger
+          {{#each forwarded_group_claims as |group_id|}}
+          - id: {{group_id}}
+          {{/each}}
       tenant: nav.no
     sidecar:
       enabled: true

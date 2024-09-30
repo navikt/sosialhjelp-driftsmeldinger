@@ -1,0 +1,4 @@
+ingresses:
+  - "https://digisos.ekstern.dev.nav.no/sosialhjelp/driftsmeldinger"
+forwarded_group_claims:
+  - "47d0e2d1-3c77-4901-8122-56d0c896c425" # Digisos-driftsmeldinger
