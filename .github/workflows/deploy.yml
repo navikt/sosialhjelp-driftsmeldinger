@@ -18,14 +18,11 @@ env:
 
 jobs:
   deploy-gcp:
-    name: "Deploy to ${{ matrix.env_name }}"
+    name: "Build ${{ inputs.branch }} and deploy to ${{ inputs.environment }}"
     runs-on: ubuntu-latest
     permissions:
       contents: read
       id-token: write
-    strategy:
-      matrix:
-        env_name: [dev-gcp, prod-gcp]
 
     steps:
       - uses: actions/checkout@v4
@@ -38,7 +35,7 @@ jobs:
         with:
           team: teamdigisos
           identity_provider: ${{ secrets.NAIS_WORKLOAD_IDENTITY_PROVIDER }}
-          project_id: ${{ secrets.NAIS_MANAGEMENT_PROJECT_ID }}
+          project_id: ${{ vars.NAIS_MANAGEMENT_PROJECT_ID }}
           build_secrets: |
             NODE_AUTH_TOKEN=${{ secrets.READER_TOKEN }}
 
