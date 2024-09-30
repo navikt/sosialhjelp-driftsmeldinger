@@ -10,6 +10,8 @@ RUN --mount=type=secret,id=NODE_AUTH_TOKEN NODE_AUTH_TOKEN=$(cat /run/secrets/NO
 
 FROM node:20-alpine AS builder
 
+ARG DIGISOS_ENV
+ENV NEXT_PUBLIC_DIGISOS_ENV=${DIGISOS_ENV}
 ENV NEXT_TELEMETRY_DISABLED=1
 WORKDIR /app
 COPY --from=dependencies /app/node_modules/ node_modules/
@@ -20,6 +22,8 @@ RUN npm run build
 
 FROM node:20-alpine AS release
 
+ARG DIGISOS_ENV
+ENV NEXT_PUBLIC_DIGISOS_ENV=${DIGISOS_ENV}
 ENV PORT=8080
 ENV HOSTNAME=0.0.0.0
 ENV NODE_ENV=production

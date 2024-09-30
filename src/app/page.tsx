@@ -1,6 +1,6 @@
 import {DriftsmeldingListe} from "@/components/DriftsmeldingListe";
 import {Suspense} from "react";
-import {Heading, Page, VStack} from "@navikt/ds-react";
+import {BodyShort, Heading, HStack, Page, VStack} from "@navikt/ds-react";
 import {fetchActiveDriftsmeldinger} from "@/lib/db/repos/messages/fetchActiveDriftsmeldinger";
 import {fetchPendingDriftsmeldinger} from "@/lib/db/repos/messages/fetchPendingDriftsmeldinger";
 import {getSessionLevel} from "@/lib/auth";
@@ -17,9 +17,19 @@ export default async function Home() {
     return (
         <Page className={"p-4 lg:p-8"}>
             <header className={"max-w-7xl mx-auto"}>
-                <Heading size={"xlarge"} level={"1"} spacing>
-                    🔥 Digisos driftsmeldinger
-                </Heading>
+                <HStack gap={"2"}>
+                    <div aria-label={""} className={"text-[60px]"}>
+                        🔥
+                    </div>
+                    <div>
+                        <Heading size={"xlarge"} level={"1"}>
+                            Digisos driftsmeldinger
+                        </Heading>
+                        <BodyShort spacing className={"pl-1"}>
+                            {process.env.NEXT_PUBLIC_DIGISOS_ENV ?? "(kjører ikke i digisos-miljø)"}
+                        </BodyShort>
+                    </div>
+                </HStack>
             </header>
             <main className={"max-w-7xl mx-auto"}>
                 <Suspense fallback={<p>Loading...</p>}>
