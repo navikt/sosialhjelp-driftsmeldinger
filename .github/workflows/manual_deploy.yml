@@ -21,6 +21,9 @@ jobs:
       id-token: write
 
     steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.inputs.branch }}
       - uses: ./.github/actions/deploy
         with:
           branch: ${{ github.event.inputs.branch }}

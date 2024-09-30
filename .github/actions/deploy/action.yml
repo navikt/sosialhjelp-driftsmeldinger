@@ -10,10 +10,6 @@ inputs:
 runs:
   using: "composite"
   steps:
-    - uses: actions/checkout@v4
-      with:
-        ref: ${{ inputs.branch }}
-
     - name: Push docker image to GAR
       uses: nais/docker-build-push@v0
       id: docker-build-push
