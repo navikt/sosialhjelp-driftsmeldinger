@@ -18,7 +18,7 @@ export default async function Home() {
         <Page className={"p-4 lg:p-8"}>
             <header className={"max-w-7xl mx-auto"}>
                 <HStack gap={"2"}>
-                    <div aria-label={""} className={"text-[60px]"}>
+                    <div aria-label={""} className={"text-[63px]"}>
                         🔥
                     </div>
                     <div>
