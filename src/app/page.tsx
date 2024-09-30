@@ -13,6 +13,9 @@ export default async function Home() {
     const meldinger = await fetchActiveDriftsmeldinger();
     const pendingMeldinger = await fetchPendingDriftsmeldinger();
     const authStatus = await getSessionLevel();
+    const environment = process.env.NEXT_PUBLIC_DIGISOS_ENV
+        ? `Miljø: ${process.env.NEXT_PUBLIC_DIGISOS_ENV}`
+        : "(kjører ikke i digisos-miljø)";
 
     return (
         <Page className={"p-4 lg:p-8"}>
@@ -26,7 +29,7 @@ export default async function Home() {
                             Digisos driftsmeldinger
                         </Heading>
                         <BodyShort spacing className={"pl-1"}>
-                            {process.env.NEXT_PUBLIC_DIGISOS_ENV ?? "(kjører ikke i digisos-miljø)"}
+                            {environment}
                         </BodyShort>
                     </div>
                 </HStack>
