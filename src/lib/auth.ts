@@ -29,7 +29,7 @@ export const getSessionLevel = async (): Promise<SessionLevel> => {
         return override as SessionLevel;
     }
 
-    const token = getToken(headers());
+    const token = getToken(await headers());
     if (!token) return "invalid";
 
     const validation = await validateAzureToken(token);
