@@ -61,4 +61,4 @@ const config: Record<env, Knex.Config> = {
     },
 } as const;
 
-module.exports = config;
+export default config;
