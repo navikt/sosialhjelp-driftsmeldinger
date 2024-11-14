@@ -35,6 +35,8 @@ COPY --from=dependencies /app/node_modules/ node_modules/
 COPY package.json .
 COPY . .
 
-RUN npm prune --production
+# Disabler denne inntil vi vet hvilken devDependency som er nødvendig
+# (ellers dør knex-migrations)
+#RUN npm prune --production
 
 CMD ["npm", "run", "startProd"]
