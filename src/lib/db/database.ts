@@ -1,6 +1,5 @@
 import {Knex} from "knex";
 
-// @ts-expect-error - knexfile is not a module
 import config from "../../../knexfile";
 
 const env = process.env.NODE_ENV === "production" ? "production" : "development";
