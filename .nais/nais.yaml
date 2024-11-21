@@ -25,6 +25,10 @@ spec:
     requests:
       cpu: 10m
       memory: 128Mi
+  accessPolicy:
+    incoming:
+      rules:
+        - application: sosialhjelp-soknad
   azure:
     application:
       enabled: true
