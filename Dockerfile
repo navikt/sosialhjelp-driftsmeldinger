@@ -1,4 +1,4 @@
-FROM node:22-alpine AS dependencies
+FROM node:22 AS dependencies
 
 WORKDIR /app
 COPY package.json .
@@ -17,10 +17,9 @@ WORKDIR /app
 COPY --from=dependencies /app/node_modules/ node_modules/
 COPY . .
 
-RUN npm run build
+RUN npm run build && npm prune --production
 
-
-FROM node:22-alpine AS release
+FROM gcr.io/distroless/nodejs22-debian12 AS release
 
 ARG DIGISOS_ENV
 ENV NEXT_PUBLIC_DIGISOS_ENV=${DIGISOS_ENV}
@@ -30,13 +29,11 @@ ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
 WORKDIR /app
 
-COPY --from=builder --chown=1069:1069 /app/.next .next
-COPY --from=dependencies /app/node_modules/ node_modules/
-COPY package.json .
+COPY --from=builder /app/.next/standalone .
+COPY --from=builder /app/package.json .
 COPY . .
 
 # Disabler denne inntil vi vet hvilken devDependency som er nødvendig
 # (ellers dør knex-migrations)
-#RUN npm prune --production
 
-CMD ["npm", "run", "startProd"]
+CMD ["server.js"]
