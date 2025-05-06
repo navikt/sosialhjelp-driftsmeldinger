@@ -24,7 +24,7 @@ jobs:
         id: docker-build-push
         with:
           team: teamdigisos
-          image_suffix: ${{ matrix.environment }}
+          image_suffix: ${{ inputs.environment }}
           build_args: |
             DIGISOS_ENV=${{ inputs.environment }}
           build_secrets: |

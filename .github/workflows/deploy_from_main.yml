@@ -18,7 +18,6 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
-
       - name: Build and push docker image to GAR
         uses: nais/docker-build-push@v0
         id: docker-build-push

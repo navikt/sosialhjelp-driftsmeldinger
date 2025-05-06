@@ -9,7 +9,8 @@
     "startProd": "knex migrate:latest && NODE_OPTIONS='-r next-logger' next start",
     "lint": "next lint",
     "knex": "knex",
-    "test": "vitest"
+    "test": "vitest",
+    "tsc": "tsc"
   },
   "dependencies": {
     "@mdxeditor/editor": "^3.19.0",

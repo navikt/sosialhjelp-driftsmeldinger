@@ -31,9 +31,8 @@ WORKDIR /app
 
 COPY --from=builder /app/.next/standalone .
 COPY --from=builder /app/package.json .
-COPY . .
-
-# Disabler denne inntil vi vet hvilken devDependency som er nødvendig
-# (ellers dør knex-migrations)
+COPY --from=builder /app/.env.production .
+COPY --from=builder /app/migrations migrations/
+COPY --from=builder /app/.next/static .next/static/
 
 CMD ["server.js"]
