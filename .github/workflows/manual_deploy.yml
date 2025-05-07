@@ -3,10 +3,6 @@ name: "Manually triggered deploy"
 on:
   workflow_dispatch:
     inputs:
-      branch:
-        description: 'Branch to deploy'
-        required: true
-        default: 'main'
       environment:
         description: 'Environment to deploy to (valid options: dev-gcp, prod-gcp)'
         type: choice
@@ -23,17 +19,12 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event.inputs.branch }}
-
       - name: Push docker image to GAR
         uses: nais/docker-build-push@v0
         id: docker-build-push
         with:
           team: teamdigisos
-          identity_provider: ${{ secrets.NAIS_WORKLOAD_IDENTITY_PROVIDER }}
-          project_id: ${{ vars.NAIS_MANAGEMENT_PROJECT_ID }}
-          image_suffix: ${{ matrix.environment }}
+          image_suffix: ${{ inputs.environment }}
           build_args: |
             DIGISOS_ENV=${{ inputs.environment }}
           build_secrets: |
@@ -42,10 +33,9 @@ jobs:
       - name: "Deploy to ${{ inputs.environment }}"
         uses: nais/deploy/actions/deploy@v2
         env:
-          APIKEY: ${{ secrets.NAIS_DEPLOY_APIKEY }}
           RESOURCE: .nais/nais.yaml
           CLUSTER: ${{ inputs.environment }}
           REF: ${{ github.sha }}
           PRINT_PAYLOAD: true
-          IMAGE: ${{ steps.docker-build-push.outputs.image }}
+          VAR: image=${{ steps.docker-build-push.outputs.image }}
           VARS: .nais/vars/${{ inputs.environment }}.yaml
