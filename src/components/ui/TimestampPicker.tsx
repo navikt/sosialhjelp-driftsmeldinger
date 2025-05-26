@@ -43,14 +43,14 @@ export const TimestampPicker = ({
     return (
         <Stack gap={"0 6"}>
             <DatePicker {...datepickerProps}>
-                <DatePicker.Input disabled={disabled} {...inputProps} label={<></>} className={"!flex !items-center"} />
+                <DatePicker.Input disabled={disabled} {...inputProps} label={<></>} className={"flex! items-center!"} />
             </DatePicker>
             <TextField
                 disabled={disabled}
                 label={"kl:"}
                 type={"time"}
                 defaultValue={`${new Date().getHours()}:${new Date().getMinutes()}`}
-                className={"!flex !items-center !gap-4"}
+                className={"flex! items-center! gap-4!"}
                 onChange={({target: {value}}) => setTime(value)}
             />
         </Stack>
