@@ -8,7 +8,7 @@ import {GrayBox} from "@/components/ui/GrayBox";
 export const DriftsmeldingView = ({melding, onDelete}: {melding: Driftsmelding; onDelete: () => void}) => (
     <GrayBox>
         <Bleed marginBlock={"4 0"} marginInline={"4"}>
-            <Alert variant={melding.severity} className={"!border-0 !p-2 !rounded-none !rounded-t-md"}>
+            <Alert variant={melding.severity} className={"border-0! p-2! rounded-none! rounded-t-md!"}>
                 <Markdown>{melding.text}</Markdown>
             </Alert>
         </Bleed>
