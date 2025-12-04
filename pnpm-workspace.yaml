@@ -1,1 +1,5 @@
 minimumReleaseAge: 10080
+minimumReleaseAgeExclude:
+  - next@15.5.7
+  - csp-header@6.2.1
+  - "@next/env@15.5.7"

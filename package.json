@@ -30,7 +30,7 @@
         "jwt-decode": "^4.0.0",
         "knex": "^3.1.0",
         "markdown-to-jsx": "^7.7.6",
-        "next": "^15.3.2",
+        "next": "^15.5.7",
         "next-swagger-doc": "^0.4.1",
         "pg": "^8.16.0",
         "prettier": "^3.5.3",
