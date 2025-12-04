@@ -19,7 +19,7 @@ WORKDIR /app
 COPY --from=dependencies /app/node_modules/ node_modules/
 COPY . .
 
-RUN pnpm run build && pnpm prune --prod
+RUN pnpm run build && pnpm prune --prod --ignore-scripts
 
 FROM gcr.io/distroless/nodejs22-debian12 AS release
 
