@@ -5,6 +5,7 @@ WORKDIR /app
 COPY package.json .
 COPY pnpm-lock.yaml .
 COPY .npmrc.dockerbuild .npmrc
+COPY pnpm-workspace.yaml .
 
 RUN --mount=type=secret,id=NODE_AUTH_TOKEN NODE_AUTH_TOKEN=$(cat /run/secrets/NODE_AUTH_TOKEN) \
     pnpm i --prefer-offline --frozen-lockfile
