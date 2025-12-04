@@ -34,8 +34,8 @@
         "next-swagger-doc": "^0.4.1",
         "pg": "^8.16.0",
         "prettier": "^3.5.3",
-        "react": "19.1.0",
-        "react-dom": "19.1.0",
+        "react": "19.2.1",
+        "react-dom": "19.2.1",
         "swagger-ui-react": "^5.22.0",
         "tsx": "^4.19.4",
         "typescript": "^5.8.3"
