@@ -1,7 +1,7 @@
 import {getToken} from "@navikt/oasis";
 import {headers} from "next/headers";
 import {JwtPayload} from "jwt-decode";
-import {validateAzureToken} from "@navikt/oasis/dist/validate";
+import {validateAzureToken} from "@navikt/oasis";
 
 const DIGISOS_DRIFTSMELDINGER_GROUP = "47d0e2d1-3c77-4901-8122-56d0c896c425";
 
