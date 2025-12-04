@@ -1,14 +1,16 @@
 FROM node:22 AS dependencies
+RUN corepack enable
 
 WORKDIR /app
 COPY package.json .
-COPY package-lock.json .
+COPY pnpm-lock.yaml .
 COPY .npmrc.dockerbuild .npmrc
 
 RUN --mount=type=secret,id=NODE_AUTH_TOKEN NODE_AUTH_TOKEN=$(cat /run/secrets/NODE_AUTH_TOKEN) \
-    npm ci --prefer-offline --no-audit
+    pnpm i --prefer-offline --frozen-lockfile
 
 FROM node:22-alpine AS builder
+RUN corepack enable
 
 ARG DIGISOS_ENV
 ENV NEXT_PUBLIC_DIGISOS_ENV=${DIGISOS_ENV}
@@ -17,7 +19,7 @@ WORKDIR /app
 COPY --from=dependencies /app/node_modules/ node_modules/
 COPY . .
 
-RUN npm run build && npm prune --production
+RUN pnpm run build && pnpm prune --prod
 
 FROM gcr.io/distroless/nodejs22-debian12 AS release
 
