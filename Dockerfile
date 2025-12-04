@@ -10,6 +10,6 @@ COPY package.json .
 COPY .env.production .
 COPY .next/standalone/ .
 COPY .next/static/ .next/static
-COPY migrations .
+COPY migrations ./migrations
 
 CMD ["server.js"]
