@@ -29,6 +29,7 @@ spec:
     inbound:
       rules:
         - application: sosialhjelp-soknad
+        - application: sosialhjelp-innsyn
   azure:
     application:
       enabled: true
