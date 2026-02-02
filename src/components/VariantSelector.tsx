@@ -18,7 +18,7 @@ export const VariantSelector = ({variant, setVariant}: {variant: Variant; setVar
                     })}
                 >
                     <Alert size="small" variant={variantOption}>
-                        <span className={cx("font-mono text-sm", {"font-bold": variantOption == variant})}>
+                        <span className={cx("font-mono text-sm", {"font-ax-bold": variantOption == variant})}>
                             {variantOption}
                         </span>
                     </Alert>
