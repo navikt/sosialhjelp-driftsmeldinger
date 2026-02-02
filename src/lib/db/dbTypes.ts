@@ -27,7 +27,6 @@ declare module "knex/types/tables.js" {
     type TemplateInsert = Omit<TemplateSelect, "id" | "created_at">;
     type TemplateUpdate = Partial<Omit<TemplateSelect, "id">>;
 
-    // eslint-disable-next-line no-unused-vars
     interface Tables {
         driftsmelding: Knex.CompositeTableType<DriftsmeldingSelect, DriftsmeldingInsert, DriftsmeldingUpdate>;
         meldingsmal: Knex.CompositeTableType<TemplateSelect, TemplateInsert, TemplateUpdate>;
