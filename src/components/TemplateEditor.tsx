@@ -86,7 +86,7 @@ export const TemplateEditor = forwardRef<HTMLDialogElement, TemplateEditorProps>
                         Lagre
                     </Button>
                     {templateId && (
-                        <Button variant={"danger"} onClick={onDelete}>
+                        <Button data-color="danger" variant={"primary"} onClick={onDelete}>
                             Slett mal
                         </Button>
                     )}
