@@ -41,7 +41,7 @@ export const TimestampPicker = ({
         });
     };
     return (
-        <Stack gap={"0 6"}>
+        <Stack gap={"space-0 space-6"}>
             <DatePicker {...datepickerProps}>
                 <DatePicker.Input disabled={disabled} {...inputProps} label={<></>} className={"flex! items-center!"} />
             </DatePicker>

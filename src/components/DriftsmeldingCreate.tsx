@@ -18,7 +18,7 @@ export const DriftsmeldingCreate = ({templates}: {templates: Template[]}) => {
     };
 
     return (
-        <HGrid gap={"4"} columns={{lg: 2}}>
+        <HGrid gap={"space-4"} columns={{lg: 2}}>
             <div>
                 <Heading size={"small"} level={"2"} spacing>
                     Maler

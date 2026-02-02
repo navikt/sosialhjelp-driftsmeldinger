@@ -50,7 +50,7 @@ export const DriftsmeldingEditor = ({defaultText}: {defaultText?: string}) => {
 
     return (
         <GrayBox>
-            <VStack gap={"2"}>
+            <VStack gap={"space-2"}>
                 {error && (
                     <Alert variant="error" title="Feil">
                         <code>{error}</code>
@@ -61,7 +61,7 @@ export const DriftsmeldingEditor = ({defaultText}: {defaultText?: string}) => {
                 <VariantSelector variant={severity} setVariant={setSeverity} />
                 <HStack align={"center"}>
                     <Label className={"w-24"}>Vis i:</Label>
-                    <HStack gap={"8"}>
+                    <HStack gap={"space-8"}>
                         <Checkbox onChange={({target: {checked}}) => setVisibleInSoknad(checked)}>Søknad</Checkbox>
                         <Checkbox onChange={({target: {checked}}) => setVisibleInInnsyn(checked)}>Innsyn</Checkbox>
                         <Checkbox onChange={({target: {checked}}) => setVisibleInModia(checked)}>Modia</Checkbox>

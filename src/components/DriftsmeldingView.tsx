@@ -7,12 +7,12 @@ import {GrayBox} from "@/components/ui/GrayBox";
 
 export const DriftsmeldingView = ({melding, onDelete}: {melding: Driftsmelding; onDelete: () => void}) => (
     <GrayBox>
-        <Bleed marginBlock={"4 0"} marginInline={"4"}>
+        <Bleed marginBlock={"space-4 space-0"} marginInline={"space-4"}>
             <Alert variant={melding.severity} className={"border-0! p-2! rounded-none! rounded-t-md!"}>
                 <Markdown>{melding.text}</Markdown>
             </Alert>
         </Bleed>
-        <HStack className={"pt-4"} gap={"4"} justify={"space-between"} align={"end"}>
+        <HStack className={"pt-4"} gap={"space-4"} justify={"space-between"} align={"end"}>
             <DriftsmeldingViewMetadata melding={melding} />
             <SletteKnapp onClick={onDelete} />
         </HStack>

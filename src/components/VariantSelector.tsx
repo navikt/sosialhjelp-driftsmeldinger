@@ -8,7 +8,7 @@ const Variants = ["info", "success", "error", "warning"] as const;
 export const VariantSelector = ({variant, setVariant}: {variant: Variant; setVariant: (variant: Variant) => void}) => (
     <HStack wrap={false} align={"center"}>
         <Label className={"w-24"}>Variant:</Label>
-        <HStack gap={"2"} justify={"space-between"} flexGrow={"1"}>
+        <HStack gap={"space-2"} justify={"space-between"} flexGrow={"1"}>
             {Variants.map((variantOption) => (
                 <div
                     key={variantOption}

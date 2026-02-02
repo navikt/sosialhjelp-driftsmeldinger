@@ -20,7 +20,7 @@ export default async function Home() {
     return (
         <Page className={"p-4 ax-lg:p-8"}>
             <header className={"max-w-7xl mx-auto"}>
-                <HStack gap={"2"}>
+                <HStack gap="space-2">
                     <div aria-label={""} className={"text-[63px]"}>
                         🔥
                     </div>
@@ -36,13 +36,13 @@ export default async function Home() {
             </header>
             <main className={"max-w-7xl mx-auto"}>
                 <Suspense fallback={<p>Loading...</p>}>
-                    <VStack paddingBlock={"4"}>
+                    <VStack paddingBlock={"space-4"}>
                         <Heading size={"small"} level={"2"} spacing>
                             Fremtidige meldinger
                         </Heading>
                         <DriftsmeldingListe meldinger={pendingMeldinger} />
                     </VStack>
-                    <VStack paddingBlock={"4"}>
+                    <VStack paddingBlock={"space-4"}>
                         <Heading size={"small"} level={"2"} spacing>
                             Aktive meldinger
                         </Heading>

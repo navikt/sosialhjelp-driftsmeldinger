@@ -15,7 +15,7 @@ export const DriftsmeldingListe = ({meldinger}: {meldinger: Driftsmelding[]}) =>
     if (!meldingsliste.length) return <BodyShort>Ingen meldinger</BodyShort>;
 
     return (
-        <VStack gap={"4"}>
+        <VStack gap={"space-4"}>
             {meldingsliste.map((melding) => (
                 <DriftsmeldingView key={melding.id} melding={melding} onDelete={onDelete(melding.id)} />
             ))}

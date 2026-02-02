@@ -17,7 +17,7 @@ export const TemplateListe = ({
 }) => {
     return (
         <GrayBox>
-            <VStack gap={"4"}>
+            <VStack gap={"space-4"}>
                 {templates.map((template) => (
                     <TemplateView
                         key={template.id}
