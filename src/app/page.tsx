@@ -13,48 +13,30 @@ export default async function Home() {
     const meldinger = await fetchActiveDriftsmeldinger();
     const pendingMeldinger = await fetchPendingDriftsmeldinger();
     const authStatus = await getSessionLevel();
-    const environment = process.env.NEXT_PUBLIC_DIGISOS_ENV
-        ? `Miljø: ${process.env.NEXT_PUBLIC_DIGISOS_ENV}`
-        : "(kjører ikke i digisos-miljø)";
 
     return (
-        <Page className={"p-4 ax-lg:p-8"}>
-            <header className={"max-w-7xl mx-auto"}>
-                <HStack gap="space-2">
-                    <div aria-label={""} className={"text-[63px]"}>
-                        🔥
-                    </div>
-                    <div>
-                        <Heading size={"xlarge"} level={"1"}>
-                            Digisos driftsmeldinger
-                        </Heading>
-                        <BodyShort spacing className={"pl-1"}>
-                            {environment}
-                        </BodyShort>
-                    </div>
-                </HStack>
-            </header>
-            <main className={"max-w-7xl mx-auto"}>
-                <Suspense fallback={<p>Loading...</p>}>
-                    <VStack paddingBlock={"space-4"}>
+        <VStack gap="space-40">
+            <Suspense fallback={<p>Loading...</p>}>
+                <VStack gap="space-20">
+                    <VStack>
                         <Heading size={"small"} level={"2"} spacing>
                             Fremtidige meldinger
                         </Heading>
                         <DriftsmeldingListe meldinger={pendingMeldinger} />
                     </VStack>
-                    <VStack paddingBlock={"space-4"}>
+                    <VStack>
                         <Heading size={"small"} level={"2"} spacing>
                             Aktive meldinger
                         </Heading>
                         <DriftsmeldingListe meldinger={meldinger} />
                     </VStack>
+                </VStack>
+            </Suspense>
+            <RequireAdmin authStatus={authStatus}>
+                <Suspense fallback={<p>Loading...</p>}>
+                    <DriftsmeldingCreate templates={templates} />
                 </Suspense>
-                <RequireAdmin authStatus={authStatus}>
-                    <Suspense fallback={<p>Loading...</p>}>
-                        <DriftsmeldingCreate templates={templates} />
-                    </Suspense>
-                </RequireAdmin>
-            </main>
-        </Page>
+            </RequireAdmin>
+        </VStack>
     );
 }

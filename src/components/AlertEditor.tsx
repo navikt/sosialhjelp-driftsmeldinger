@@ -10,7 +10,7 @@ type AlertEditorProps = {
 };
 
 export const AlertEditor = forwardRef<MDXEditorMethods, AlertEditorProps>(({markdown, onChange, variant}, ref) => (
-    <div className={"pt-14 relative"}>
+    <div className={"relative"}>
         <Alert variant={variant}>
             <MarkdownEditor
                 ref={ref}

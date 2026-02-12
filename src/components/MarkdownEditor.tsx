@@ -5,6 +5,7 @@
 import {forwardRef} from "react";
 import dynamic from "next/dynamic";
 import {MDXEditorMethods, MDXEditorProps} from "@mdxeditor/editor";
+import "@mdxeditor/editor/style.css";
 
 const Editor = dynamic(() => import("./InitializedMDXEditor"), {
     // Make sure we turn SSR off

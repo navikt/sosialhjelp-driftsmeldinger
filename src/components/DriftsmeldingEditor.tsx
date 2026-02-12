@@ -50,7 +50,7 @@ export const DriftsmeldingEditor = ({defaultText}: {defaultText?: string}) => {
 
     return (
         <GrayBox>
-            <VStack gap={"space-2"}>
+            <VStack gap={"space-8"}>
                 {error && (
                     <Alert variant="error" title="Feil">
                         <code>{error}</code>

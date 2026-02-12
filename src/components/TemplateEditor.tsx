@@ -7,6 +7,8 @@ import {createTemplate} from "@/lib/db/repos/templates/createTemplate";
 import {fetchTemplateById} from "@/lib/db/repos/templates/fetchTemplateById";
 import {deleteTemplateById} from "@/lib/db/repos/templates/deleteTemplateById";
 import {updateTemplateById} from "@/lib/db/repos/templates/updateTemplateById";
+import "@uiw/react-markdown-editor/markdown-editor.css";
+import "@uiw/react-markdown-preview/markdown.css";
 
 type TemplateEditorProps = {
     templateId?: number;
