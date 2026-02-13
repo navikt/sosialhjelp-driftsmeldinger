@@ -1,12 +1,14 @@
 import {DriftsmeldingListe} from "@/components/DriftsmeldingListe";
 import {Suspense} from "react";
-import {BodyShort, Heading, HStack, Page, VStack} from "@navikt/ds-react";
+import {Heading, VStack} from "@navikt/ds-react";
 import {fetchActiveDriftsmeldinger} from "@/lib/db/repos/messages/fetchActiveDriftsmeldinger";
 import {fetchPendingDriftsmeldinger} from "@/lib/db/repos/messages/fetchPendingDriftsmeldinger";
 import {getSessionLevel} from "@/lib/auth";
 import {RequireAdmin} from "@/components/RequireAdmin";
 import {fetchTemplates} from "@/lib/db/repos/templates/fetchTemplates";
 import {DriftsmeldingCreate} from "@/components/DriftsmeldingCreate";
+
+export const dynamic = "force-dynamic";
 
 export default async function Home() {
     const templates = await fetchTemplates();

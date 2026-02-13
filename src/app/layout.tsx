@@ -1,8 +1,9 @@
 import type {Metadata} from "next";
 import "./globals.css";
 import {ReactNode} from "react";
-import {BodyShort, Heading, HStack, Page, Theme} from "@navikt/ds-react";
+import {Heading, HStack, Page} from "@navikt/ds-react";
 import {PageBlock} from "@navikt/ds-react/Page";
+import Environment from "@/components/Environment";
 
 export const metadata: Metadata = {
     title: "Digisos driftsmeldinger",
@@ -13,9 +14,6 @@ export default function RootLayout({
 }: Readonly<{
     children: ReactNode;
 }>) {
-    const environment = process.env.NEXT_PUBLIC_DIGISOS_ENV
-        ? `Miljø: ${process.env.NEXT_PUBLIC_DIGISOS_ENV}`
-        : "(kjører ikke i digisos-miljø)";
     return (
         <html lang="en">
             <Page as="body">
@@ -28,9 +26,7 @@ export default function RootLayout({
                             <Heading size={"xlarge"} level={"1"}>
                                 Digisos driftsmeldinger
                             </Heading>
-                            <BodyShort spacing className={"pl-1"}>
-                                {environment}
-                            </BodyShort>
+                            <Environment />
                         </div>
                     </HStack>
                 </PageBlock>
