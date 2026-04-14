@@ -1,12 +1,8 @@
 minimumReleaseAge: 10080
+
 minimumReleaseAgeExclude:
-  - next@16.1.6
-  - "@next/env@16.1.6"
-  - '@next/swc-darwin-x64@16.1.6'
-  - '@next/swc-darwin-arm64@16.1.6'
-  - '@next/swc-linux-arm64-gnu@16.1.6'
-  - '@next/swc-linux-arm64-musl@16.1.6'
-  - '@next/swc-linux-x64-gnu@16.1.6'
-  - '@next/swc-linux-x64-musl@16.1.6'
-  - '@next/swc-win32-arm64-msvc@16.1.6'
-  - '@next/swc-win32-x64-msvc@16.1.6'
+  - axios@1.15.0
+
+overrides:
+  axios@<1.15.0: '>=1.15.0'
+  axios@>=1.0.0 <=1.13.4: '>=1.13.5'
