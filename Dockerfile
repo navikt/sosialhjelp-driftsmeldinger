@@ -1,4 +1,4 @@
-FROM gcr.io/distroless/nodejs24-debian12 AS release
+FROM europe-north1-docker.pkg.dev/cgr-nav/pull-through/nav.no/node:24-slim
 
 ENV PORT=8080
 ENV HOSTNAME=0.0.0.0
