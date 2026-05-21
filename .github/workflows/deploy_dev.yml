@@ -1,51 +1,50 @@
-name: "Manually triggered deploy"
+name: "Deploy to dev"
 
 on:
+  push:
+    branches:
+      - "main"
   workflow_dispatch:
-    inputs:
-      environment:
-        description: 'Environment to deploy to (valid options: dev-gcp, prod-gcp)'
-        type: choice
-        options:
-          - 'dev-gcp'
-          - 'prod-gcp'
+  schedule:
+    - cron: "0 2 * * *"
 
 jobs:
-  deploy-gcp:
+  deploy-dev:
     runs-on: ubuntu-latest
     permissions:
       contents: read
       id-token: write
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - name: "Build node"
-        uses: navikt/sosialhjelp-ci/actions/build-node@v12
+        uses: navikt/sosialhjelp-ci/actions/build-node@v19
         env:
-          NEXT_PUBLIC_DIGISOS_ENV: ${{ matrix.environment }}
+          NEXT_PUBLIC_DIGISOS_ENV: dev-gcp
         with:
           node-version: 24
           build-less: "false"
           run-orval: "false"
           reader-token: ${{ secrets.READER_TOKEN }}
           run-test: "false"
-      - name: Push docker image to GAR
+
+      - name: Build and push docker image to GAR
         uses: nais/docker-build-push@v0
         id: docker-build-push
         with:
           team: teamdigisos
-          image_suffix: ${{ inputs.environment }}
+          image_suffix: dev-gcp
           build_args: |
-            DIGISOS_ENV=${{ inputs.environment }}
+            DIGISOS_ENV=dev-gcp
           build_secrets: |
             NODE_AUTH_TOKEN=${{ secrets.READER_TOKEN }}
 
-      - name: "Deploy to ${{ inputs.environment }}"
+      - name: "Deploy to dev-gcp"
         uses: nais/deploy/actions/deploy@v2
         env:
           RESOURCE: .nais/nais.yaml
-          CLUSTER: ${{ inputs.environment }}
+          CLUSTER: dev-gcp
           REF: ${{ github.sha }}
           PRINT_PAYLOAD: true
           VAR: image=${{ steps.docker-build-push.outputs.image }}
-          VARS: .nais/vars/${{ inputs.environment }}.yaml
+          VARS: .nais/vars/dev-gcp.yaml

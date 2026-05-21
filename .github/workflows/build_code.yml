@@ -1,0 +1,22 @@
+name: "Build code"
+on:
+  push:
+
+jobs:
+  build-code:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - uses: actions/checkout@v6
+      - name: "Build node"
+        uses: navikt/sosialhjelp-ci/actions/build-node@v19
+        env:
+          NEXT_PUBLIC_DIGISOS_ENV: dev-gcp
+        with:
+          node-version: 24
+          build-less: 'false'
+          run-orval: 'false'
+          run-test: 'false'
+          reader-token: ${{ secrets.READER_TOKEN }}
