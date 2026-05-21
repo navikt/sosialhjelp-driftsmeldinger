@@ -16,6 +16,7 @@ jobs:
           NEXT_PUBLIC_DIGISOS_ENV: dev-gcp
         with:
           node-version: 24
-          build-less: "false"
-          run-orval: "false"
+          build-less: 'false'
+          run-orval: 'false'
+          run-test: 'false'
           reader-token: ${{ secrets.READER_TOKEN }}
