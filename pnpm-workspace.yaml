@@ -1,8 +1,17 @@
+allowBuilds:
+  '@scarf/scarf': false
+  '@tree-sitter-grammars/tree-sitter-yaml': true
+  core-js-pure: false
+  es5-ext: false
+  esbuild: false
+  sharp: false
+  sqlite3: true
+  tree-sitter: true
+  tree-sitter-json: true
+  unrs-resolver: false
+
 minimumReleaseAge: 2880 # 2 days in minutes
 
-minimumReleaseAgeExclude:
-  - axios@1.15.0
-
 overrides:
-  axios@<1.15.0: '>=1.15.0'
-  axios@>=1.0.0 <=1.13.4: '>=1.13.5'
+  axios@>=1.0.0 <1.16.0: '>=1.16.0'
+  postcss@<8.5.10: '>=8.5.10'
