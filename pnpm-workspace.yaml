@@ -1,4 +1,4 @@
-minimumReleaseAge: 10080
+minimumReleaseAge: 2880 # 2 days in minutes
 
 minimumReleaseAgeExclude:
   - axios@1.15.0
