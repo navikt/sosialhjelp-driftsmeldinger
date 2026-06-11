@@ -3,8 +3,8 @@ allowBuilds:
   '@tree-sitter-grammars/tree-sitter-yaml': true
   core-js-pure: false
   es5-ext: false
-  esbuild: false
-  sharp: false
+  esbuild: true
+  sharp: true
   sqlite3: true
   tree-sitter: true
   tree-sitter-json: true
