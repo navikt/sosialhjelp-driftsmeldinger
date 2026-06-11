@@ -5,7 +5,7 @@
 Kjør next i utviklermodus:
 
 ```bash
-yarn dev
+pnpm dev
 ```
 
 Open [http://localhost:3005/sosialhjelp/driftsmeldinger](http://localhost:3005/sosialhjelp/driftsmeldinger) with your browser to see the result.
