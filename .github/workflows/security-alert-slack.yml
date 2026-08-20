@@ -1,7 +1,7 @@
 name: Security alert to Slack
 
 on:
-  repository_vulnerability_alert:
+  dependabot_alert:
   code_scanning_alert:
 
 jobs:
@@ -14,6 +14,10 @@ jobs:
       - name: Build alert payload
         id: payload
         shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          ACTION_NAME: ${{ github.event.action }}
+          REPOSITORY: ${{ github.repository }}
         run: |
           set -euo pipefail
 
@@ -31,7 +35,12 @@ jobs:
 
           state="$(jq -r '.alert.state // ""' "$GITHUB_EVENT_PATH" | tr '[:upper:]' '[:lower:]')"
 
-          if [[ "$severity" != "critical" || "$state" != "open" ]]; then
+          if [[ "$severity" != "critical" ]]; then
+            echo "should_notify=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          if [[ -n "$state" && "$state" != "open" ]]; then
             echo "should_notify=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
@@ -44,15 +53,14 @@ jobs:
             .alert.rule.description //
             "Critical security alert"
           ' "$GITHUB_EVENT_PATH")"
-
-          event_name="${{ github.event_name }}"
-          action_name="${{ github.event.action }}"
-          repository="${{ github.repository }}"
+          if [[ -z "$alert_url" ]]; then
+            alert_url="https://github.com/$REPOSITORY/security"
+          fi
 
           message="$(jq -n \
-            --arg repo "$repository" \
-            --arg event "$event_name" \
-            --arg action "$action_name" \
+            --arg repo "$REPOSITORY" \
+            --arg event "$EVENT_NAME" \
+            --arg action "$ACTION_NAME" \
             --arg severity "$severity" \
             --arg summary "$summary" \
             --arg url "$alert_url" \
@@ -93,20 +101,29 @@ jobs:
               ]
             }')"
 
-          {
-            echo "should_notify=true"
-            echo "message<<EOF"
-            echo "$message"
-            echo "EOF"
-          } >> "$GITHUB_OUTPUT"
+          payload_file="$RUNNER_TEMP/slack-message.json"
+          printf '%s' "$message" > "$payload_file"
+
+          echo "should_notify=true" >> "$GITHUB_OUTPUT"
 
       - name: Send Slack notification
         if: steps.payload.outputs.should_notify == 'true'
         env:
           SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
-          SLACK_MESSAGE: ${{ steps.payload.outputs.message }}
         run: |
+          PAYLOAD_FILE="$RUNNER_TEMP/slack-message.json"
+
+          if [[ -z "${SLACK_WEBHOOK_URL:-}" ]]; then
+            echo "Missing SLACK_WEBHOOK_URL secret" >&2
+            exit 1
+          fi
+
+          if [[ "$PAYLOAD_FILE" != "$RUNNER_TEMP"/* || ! -f "$PAYLOAD_FILE" ]]; then
+            echo "Invalid payload file path: $PAYLOAD_FILE" >&2
+            exit 1
+          fi
+
           curl -fsSL -X POST \
+            --url "$SLACK_WEBHOOK_URL" \
             -H "Content-type: application/json" \
-            --data "$SLACK_MESSAGE" \
-            "$SLACK_WEBHOOK_URL"
+            --data @"$PAYLOAD_FILE"
