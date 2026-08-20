@@ -1,0 +1,112 @@
+name: Security alert to Slack
+
+on:
+  repository_vulnerability_alert:
+  code_scanning_alert:
+
+jobs:
+  notify-slack:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: read
+    steps:
+      - name: Build alert payload
+        id: payload
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          severity="$(jq -r '
+            if .alert.security_advisory.severity then
+              .alert.security_advisory.severity
+            elif .alert.rule.security_severity_level then
+              .alert.rule.security_severity_level
+            elif .alert.rule.severity then
+              .alert.rule.severity
+            else
+              ""
+            end
+          ' "$GITHUB_EVENT_PATH" | tr '[:upper:]' '[:lower:]')"
+
+          state="$(jq -r '.alert.state // ""' "$GITHUB_EVENT_PATH" | tr '[:upper:]' '[:lower:]')"
+
+          if [[ "$severity" != "critical" || "$state" != "open" ]]; then
+            echo "should_notify=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          alert_url="$(jq -r '.alert.html_url // ""' "$GITHUB_EVENT_PATH")"
+          alert_number="$(jq -r '.alert.number // ""' "$GITHUB_EVENT_PATH")"
+          summary="$(jq -r '
+            .alert.security_advisory.summary //
+            .alert.most_recent_instance.message.text //
+            .alert.rule.description //
+            "Critical security alert"
+          ' "$GITHUB_EVENT_PATH")"
+
+          event_name="${{ github.event_name }}"
+          action_name="${{ github.event.action }}"
+          repository="${{ github.repository }}"
+
+          message="$(jq -n \
+            --arg repo "$repository" \
+            --arg event "$event_name" \
+            --arg action "$action_name" \
+            --arg severity "$severity" \
+            --arg summary "$summary" \
+            --arg url "$alert_url" \
+            --arg number "$alert_number" \
+            '{
+              text: ("🚨 Critical security alert in " + $repo),
+              blocks: [
+                {
+                  type: "section",
+                  text: {
+                    type: "mrkdwn",
+                    text: ("🚨 *Critical security alert* in *" + $repo + "*")
+                  }
+                },
+                {
+                  type: "section",
+                  fields: [
+                    { type: "mrkdwn", text: ("*Source:*\n" + $event) },
+                    { type: "mrkdwn", text: ("*Action:*\n" + $action) },
+                    { type: "mrkdwn", text: ("*Severity:*\n" + $severity) },
+                    { type: "mrkdwn", text: ("*Alert #:*\n" + $number) }
+                  ]
+                },
+                {
+                  type: "section",
+                  text: {
+                    type: "mrkdwn",
+                    text: ("*Summary:*\n" + $summary)
+                  }
+                },
+                {
+                  type: "section",
+                  text: {
+                    type: "mrkdwn",
+                    text: ("<" + $url + "|Open alert in GitHub>")
+                  }
+                }
+              ]
+            }')"
+
+          {
+            echo "should_notify=true"
+            echo "message<<EOF"
+            echo "$message"
+            echo "EOF"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Send Slack notification
+        if: steps.payload.outputs.should_notify == 'true'
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+          SLACK_MESSAGE: ${{ steps.payload.outputs.message }}
+        run: |
+          curl -fsSL -X POST \
+            -H "Content-type: application/json" \
+            --data "$SLACK_MESSAGE" \
+            "$SLACK_WEBHOOK_URL"
