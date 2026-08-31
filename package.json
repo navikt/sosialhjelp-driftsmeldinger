@@ -29,7 +29,7 @@
         "jwt-decode": "^4.0.0",
         "knex": "^3.2.10",
         "markdown-to-jsx": "^9.7.2",
-        "next": "16.2.6",
+        "next": "16.2.11",
         "@scalar/nextjs-api-reference": "^0.11.17",
         "next-swagger-doc": "^0.4.1",
         "pg": "^8.18.0",
