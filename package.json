@@ -13,7 +13,7 @@
         "preinstall": "npx -y only-allow pnpm"
     },
     "dependencies": {
-        "@mdxeditor/editor": "^3.52.3",
+        "@mdxeditor/editor": "^4.2.3",
         "@navikt/aksel-icons": "^8.2.2",
         "@navikt/ds-css": "^8.2.2",
         "@navikt/ds-react": "^8.2.2",
@@ -21,7 +21,6 @@
         "@navikt/nav-dekoratoren-moduler": "^3.6.3",
         "@navikt/oasis": "^4.1.4",
         "@types/pg": "^8.16.0",
-        "@types/swagger-ui-react": "^5.18.0",
         "@uiw/react-markdown-editor": "^6.1.4",
         "@uiw/react-markdown-preview": "^5.1.5",
         "classnames": "^2.5.1",
@@ -31,17 +30,17 @@
         "knex": "^3.2.10",
         "markdown-to-jsx": "^9.7.2",
         "next": "16.2.6",
+        "@scalar/nextjs-api-reference": "^0.11.17",
         "next-swagger-doc": "^0.4.1",
         "pg": "^8.18.0",
         "prettier": "^3.8.1",
-        "react": "19.2.4",
-        "react-dom": "19.2.4",
-        "swagger-ui-react": "^5.32.6",
+        "react": "19.2.8",
+        "react-dom": "19.2.8",
         "tsx": "^4.21.0",
         "typescript": "^5.9.3"
     },
     "devDependencies": {
-        "@tailwindcss/postcss": "^4.1.18",
+        "@tailwindcss/postcss": "^4.3.3",
         "@testing-library/dom": "^10.4.1",
         "@testing-library/react": "^16.3.2",
         "@types/node": "^24.10.1",
@@ -52,12 +51,12 @@
         "eslint-config-next": "^16.2.6",
         "eslint-config-prettier": "^10.1.8",
         "pino-pretty": "^13.1.3",
-        "postcss": "^8.5.14",
+        "postcss": "^8.5.26",
         "sqlite3": "^6.0.1",
-        "tailwindcss": "^4.1.18",
+        "tailwindcss": "^4.3.3",
+        "vite": "^7.3.2",
         "vite-tsconfig-paths": "^6.0.5",
-        "vitest": "^4.1.8",
-        "vite": "^7.3.2"
+        "vitest": "^4.1.11"
     },
     "packageManager": "pnpm@11.22.0+sha512.1ff870c4c6133dfd88fb2afc46dd13d47f09c9794b438c6fdb47ca98caf3bc16381ee0be93a091b8e3824cf01f889f46d7d9e20910fb0be1ab0fb5baa80dd621"
 }
