@@ -18,7 +18,7 @@
         "@navikt/ds-css": "^8.16.1",
         "@navikt/ds-react": "^8.16.1",
         "@navikt/ds-tailwind": "^8.16.1",
-        "@navikt/nav-dekoratoren-moduler": "^3.6.3",
+        "@navikt/nav-dekoratoren-moduler": "^4.3.0",
         "@navikt/oasis": "^4.1.4",
         "@types/pg": "^8.16.0",
         "@uiw/react-markdown-editor": "^6.1.4",
