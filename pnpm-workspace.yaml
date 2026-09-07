@@ -13,12 +13,4 @@ allowBuilds:
 minimumReleaseAge: 2880 # 2 days in minutes
 
 overrides:
-  axios@>=1.0.0 <1.16.0: '>=1.16.0'
-  postcss@<8.5.10: '>=8.5.10'
-  minimatch: '>=10.2.3'
-  rollup: '>=4.59.0'
-  flatted: '>=3.4.2'
-  picomatch: '>=2.3.2'
-  immutable: '>=3.8.3'
-  ajv: '>=6.14.0'
-  brace-expansion: '>=1.1.13'
+  '@eslint/eslintrc>ajv': '>=6.14.0 <7'

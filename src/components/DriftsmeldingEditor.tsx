@@ -21,6 +21,9 @@ export const DriftsmeldingEditor = ({defaultText}: {defaultText?: string}) => {
     const [expiresAt, setExpiresAt] = useState<Date | null>(null);
 
     useEffect(() => {
+        // TODO: synkroniserer det ukontrollerte MDX-editor-widgetet med defaultText etter mount
+        // (f.eks. ved malvalg). Widgetet reagerer ikke selv på prop-endringer, derav imperativt kall.
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         setText(defaultText ?? "");
         editorRef.current?.setMarkdown(defaultText ?? "");
         // Vi vil ikke at denne skal trigge dersom editorRef.current endrer seg,
