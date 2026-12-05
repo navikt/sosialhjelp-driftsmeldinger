@@ -40,7 +40,7 @@ jobs:
             NODE_AUTH_TOKEN=${{ secrets.READER_TOKEN }}
 
       - name: "Deploy to prod-gcp"
-        uses: nais/deploy/actions/deploy@v2
+        uses: nais/deploy/actions/deploy@v3
         env:
           RESOURCE: .nais/nais.yaml
           CLUSTER: prod-gcp
