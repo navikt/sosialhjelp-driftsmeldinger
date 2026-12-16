@@ -1,26 +1,28 @@
 # sosialhjelp-driftsmeldinger
 
-## Utviklermiljø
+Tjenesten oppretter og viser driftsmeldinger for digitale tjenester for økonomisk sosialhjelp.
 
-Kjør next i utviklermodus:
+## Lokal utvikling
+
+Du trenger Node.js, pnpm og Docker. Prosjektet bruker pnpm-versjonen i `package.json`.
 
 ```bash
-pnpm dev
+pnpm install
+docker compose up -d
+NEXT_PUBLIC_OVERRIDE_ROLE=admin pnpm dev
 ```
 
-Open [http://localhost:3005/sosialhjelp/driftsmeldinger](http://localhost:3005/sosialhjelp/driftsmeldinger) with your browser to see the result.
+Åpne [driftsmeldinger på localhost](http://localhost:3005/sosialhjelp/driftsmeldinger). Kjør migreringene ved å åpne [isReady](http://localhost:3005/sosialhjelp/driftsmeldinger/api/internal/isReady) etter at utviklingsserveren har startet. Rolleoverstyringen gjelder ikke i produksjon.
 
-## Learn More
+Kjør testene med `pnpm test`. Testene som bruker databasen, krever at den lokale Postgres-containeren kjører.
 
-To learn more about Next.js, take a look at the following resources:
+## API
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `GET /sosialhjelp/driftsmeldinger/api/status?audience=soknad` returnerer aktive meldinger. Verdier for `audience` er `soknad`, `innsyn` og `modia`.
+- API-dokumentasjonen er tilgjengelig på `/sosialhjelp/driftsmeldinger/api-doc`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+## Kontakt
 
-## Deploy on Vercel
+Team Digisos ved Nav vedlikeholder tjenesten. Se [CODEOWNERS](CODEOWNERS) for GitHub-teamet.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+Koden er lisensiert under [MIT-lisensen](LICENSE).
