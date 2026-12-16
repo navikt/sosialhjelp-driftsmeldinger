@@ -2,6 +2,7 @@
 
 import {Template, NewEntry} from "@/lib/api/types";
 import {database} from "@/lib/db/database";
+import {requireAdmin} from "@/lib/auth";
 
 const DUPLICATE_TITLE = "meldingsmal_title_unique";
 const TITLE_TOO_SHORT = "meldingsmal_title_check";
@@ -13,6 +14,7 @@ export type UpdateSuccess = {status: "success"};
 export type ServerActionError = {status: "error"; message: string};
 
 export const createTemplate = async (template: NewEntry<Template>): Promise<InsertSuccess | ServerActionError> => {
+    await requireAdmin();
     try {
         // Av en eller annen grunn må jeg manuelt konvertere UTF-16 som kommer inn til UTF-8.
         const encoded = {

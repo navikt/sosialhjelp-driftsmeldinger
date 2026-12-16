@@ -11,10 +11,12 @@ import {DriftsmeldingCreate} from "@/components/DriftsmeldingCreate";
 export const dynamic = "force-dynamic";
 
 export default async function Home() {
-    const templates = await fetchTemplates();
-    const meldinger = await fetchActiveDriftsmeldinger();
-    const pendingMeldinger = await fetchPendingDriftsmeldinger();
     const authStatus = await getSessionLevel();
+    const [templates, meldinger, pendingMeldinger] = await Promise.all([
+        authStatus === "admin" ? fetchTemplates() : [],
+        fetchActiveDriftsmeldinger(),
+        fetchPendingDriftsmeldinger(),
+    ]);
 
     return (
         <VStack gap="space-40">
@@ -24,13 +26,13 @@ export default async function Home() {
                         <Heading size={"small"} level={"2"} spacing>
                             Fremtidige meldinger
                         </Heading>
-                        <DriftsmeldingListe meldinger={pendingMeldinger} />
+                        <DriftsmeldingListe meldinger={pendingMeldinger} isAdmin={authStatus === "admin"} />
                     </VStack>
                     <VStack>
                         <Heading size={"small"} level={"2"} spacing>
                             Aktive meldinger
                         </Heading>
-                        <DriftsmeldingListe meldinger={meldinger} />
+                        <DriftsmeldingListe meldinger={meldinger} isAdmin={authStatus === "admin"} />
                     </VStack>
                 </VStack>
             </Suspense>
